@@ -1,5 +1,6 @@
 import { escapeHTML as esc, markdown, date, safeLink } from './format.js';
 import { t, getLanguage, languageButton, bindLanguageButton } from './i18n.js';
+import { renderBody } from './rich-text.js';
 import { renderReferences } from './references.js';
 import { mountMascot } from './mascot.js';
 
@@ -42,7 +43,7 @@ function article(slug) {
   const e = entries.find(e => e.slug === slug);
   if (!e) return notFound();
   document.title = `${e.title} — Janus`;
-  return `<article class="article"><a class="back-link" href="/${e.kind === 'project' ? 'projects' : 'writing'}" data-nav>${e.kind === 'project' ? t('All projects', '所有项目') : t('All writing', '所有文章')}</a><header><h1>${esc(e.title)}</h1>${e.excerpt ? `<p class="standfirst">${esc(e.excerpt)}</p>` : ''}<time>${esc(date(e.published_at, getLanguage()))}</time></header>${e.cover_url ? `<img class="cover" src="${esc(safeLink(e.cover_url))}" alt="">` : ''}<div class="prose">${markdown(e.body)}</div>${renderReferences(e.references_text,t('References','参考资料'))}${e.demo_url ? `<p class="article-action"><a class="button primary" href="${esc(safeLink(e.demo_url))}" rel="noopener noreferrer">${t('Open project', '打开项目')}</a></p>` : ''}${e.source_url ? `<p class="article-action"><a href="${esc(safeLink(e.source_url))}" rel="noopener noreferrer">${t('View code', '查看代码')}</a></p>` : ''}</article>`;
+  return `<article class="article"><a class="back-link" href="/${e.kind === 'project' ? 'projects' : 'writing'}" data-nav>${e.kind === 'project' ? t('All projects', '所有项目') : t('All writing', '所有文章')}</a><header><h1>${esc(e.title)}</h1>${e.excerpt ? `<p class="standfirst">${esc(e.excerpt)}</p>` : ''}<time>${esc(date(e.published_at, getLanguage()))}</time></header>${e.cover_url ? `<img class="cover" src="${esc(safeLink(e.cover_url))}" alt="">` : ''}<div class="prose">${renderBody(e.body,e.body_format)}</div>${renderReferences(e.references_text,t('References','参考资料'))}${e.demo_url ? `<p class="article-action"><a class="button primary" href="${esc(safeLink(e.demo_url))}" rel="noopener noreferrer">${t('Open project', '打开项目')}</a></p>` : ''}${e.source_url ? `<p class="article-action"><a href="${esc(safeLink(e.source_url))}" rel="noopener noreferrer">${t('View code', '查看代码')}</a></p>` : ''}</article>`;
 }
 function notFound() { return `<section class="empty-state"><h1>${t('Page not found.', '页面不存在。')}</h1><p><a href="/" data-nav>${t('Go home', '返回首页')}</a></p></section>`; }
 async function render({focus = false} = {}) {

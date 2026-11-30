@@ -1,5 +1,6 @@
 import { verifyAccess } from './auth.js';
 import { flightMarketResponse } from './flight-data.js';
+import { normalizeDocument } from '../public/rich-text.js';
 
 const security = {
   'X-Content-Type-Options': 'nosniff',
@@ -45,6 +46,8 @@ export function validateEntry(data) {
   if (typeof data.slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(data.slug) || data.slug.length > 120) throw new Error('Use lowercase letters, numbers and hyphens in the slug.');
   if (!['draft', 'published'].includes(data.status)) throw new Error('Choose draft or published.');
   if (typeof data.body !== 'string' || data.body.length > 120_000) throw new Error('The entry is too long.');
+  if (data.body_format !== undefined && !['markdown','richtext'].includes(data.body_format)) throw new Error('Choose a supported article format.');
+  if (data.body_format === 'richtext') data = {...data,body:JSON.stringify(normalizeDocument(data.body))};
   if (data.references_text !== undefined && (typeof data.references_text !== 'string' || data.references_text.length > 30_000)) throw new Error('Keep references under 30,000 characters.');
   if (typeof data.excerpt !== 'string' || data.excerpt.length > 500) throw new Error('Keep the summary under 500 characters.');
   if (!Array.isArray(data.tags) || data.tags.length > 8 || data.tags.some(t => typeof t !== 'string' || t.length > 32)) throw new Error('Use up to eight short tags.');
@@ -126,8 +129,8 @@ async function dispatch(request, env, authenticate) {
     const id = crypto.randomUUID(), timestamp = now();
     const existing = await env.DB.prepare('SELECT id FROM entries WHERE slug = ?').bind(data.slug).first();
     if (existing) return json({ error: 'That URL slug is already in use.' }, 409);
-    await env.DB.prepare('INSERT INTO entries (id,kind,slug,title,excerpt,body,references_text,tags,status,featured,cover_url,demo_url,source_url,created_at,updated_at,published_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
-      .bind(id,data.kind,data.slug,data.title,data.excerpt,data.body,data.references_text ?? '',JSON.stringify(data.tags),data.status,data.featured,data.cover_url,data.demo_url,data.source_url,timestamp,timestamp,data.status === 'published' ? timestamp : null).run();
+    await env.DB.prepare('INSERT INTO entries (id,kind,slug,title,excerpt,body,body_format,references_text,tags,status,featured,cover_url,demo_url,source_url,created_at,updated_at,published_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+      .bind(id,data.kind,data.slug,data.title,data.excerpt,data.body,data.body_format ?? 'markdown',data.references_text ?? '',JSON.stringify(data.tags),data.status,data.featured,data.cover_url,data.demo_url,data.source_url,timestamp,timestamp,data.status === 'published' ? timestamp : null).run();
     return json({ entry: publicEntry(await env.DB.prepare('SELECT * FROM entries WHERE id = ?').bind(id).first()) }, 201);
   }
   const entryMatch = path.match(/^\/api\/admin\/entries\/([a-zA-Z0-9-]+)$/);
@@ -138,11 +141,12 @@ async function dispatch(request, env, authenticate) {
     if (typeof data.updated_at !== 'string') return json({ error: 'Reload this entry before saving.' }, 409);
     const previous = await env.DB.prepare('SELECT * FROM entries WHERE id = ?').bind(id).first();
     if (!previous) return json({ error: 'Entry not found.' }, 404);
+    if (previous.body_format === 'richtext' && data.body_format !== 'richtext') return json({error:'Reload the editor before editing this post.'},409);
     const duplicate = await env.DB.prepare('SELECT id FROM entries WHERE slug = ? AND id != ?').bind(data.slug,id).first();
     if (duplicate) return json({ error: 'That URL slug is already in use.' }, 409);
     const timestamp = new Date(Math.max(Date.now(), Date.parse(previous.updated_at) + 1)).toISOString();
-    const result = await env.DB.prepare('UPDATE entries SET kind=?,slug=?,title=?,excerpt=?,body=?,references_text=?,tags=?,status=?,featured=?,cover_url=?,demo_url=?,source_url=?,updated_at=?,published_at=? WHERE id=? AND updated_at=?')
-      .bind(data.kind,data.slug,data.title,data.excerpt,data.body,data.references_text ?? previous.references_text ?? '',JSON.stringify(data.tags),data.status,data.featured,data.cover_url,data.demo_url,data.source_url,timestamp,data.status === 'published' ? (previous.published_at || timestamp) : previous.published_at,id,data.updated_at).run();
+    const result = await env.DB.prepare('UPDATE entries SET kind=?,slug=?,title=?,excerpt=?,body=?,body_format=?,references_text=?,tags=?,status=?,featured=?,cover_url=?,demo_url=?,source_url=?,updated_at=?,published_at=? WHERE id=? AND updated_at=?')
+      .bind(data.kind,data.slug,data.title,data.excerpt,data.body,data.body_format ?? previous.body_format ?? 'markdown',data.references_text ?? previous.references_text ?? '',JSON.stringify(data.tags),data.status,data.featured,data.cover_url,data.demo_url,data.source_url,timestamp,data.status === 'published' ? (previous.published_at || timestamp) : previous.published_at,id,data.updated_at).run();
     if (!result.meta.changes) return json({ error: 'This entry changed in another tab. Reload it before saving.' }, 409);
     return json({ entry: publicEntry(await env.DB.prepare('SELECT * FROM entries WHERE id = ?').bind(id).first()) });
   }

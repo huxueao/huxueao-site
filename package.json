@@ -20,14 +20,22 @@
     "test:flight-browser": "node scripts/flight-browser-check.mjs",
     "data:flight": "node scripts/refresh-flight-snapshot.mjs",
     "test:editor-browser": "node scripts/editor-browser-check.mjs",
-    "test:references-browser": "node scripts/references-browser-check.mjs"
+    "test:references-browser": "node scripts/references-browser-check.mjs",
+    "test:rich-editor-browser": "node scripts/rich-editor-browser-check.mjs"
   },
   "dependencies": {
-    "jose": "^6.1.0"
+    "@tiptap/core": "3.35.1",
+    "@tiptap/extension-table": "3.35.1",
+    "@tiptap/extension-text-align": "3.35.1",
+    "@tiptap/extension-text-style": "3.35.1",
+    "@tiptap/pm": "3.35.1",
+    "@tiptap/starter-kit": "3.35.1",
+    "jose": "^6.1.0",
+    "parse5": "8.1.1"
   },
   "devDependencies": {
-    "wrangler": "^4.0.0",
     "@playwright/test": "^1.56.0",
-    "esbuild": "^0.25.0"
+    "esbuild": "^0.25.0",
+    "wrangler": "^4.0.0"
   }
 }

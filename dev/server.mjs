@@ -4,14 +4,17 @@ import { resolve,extname,sep } from 'node:path';
 import { randomBytes } from 'node:crypto';
 import { createHandler } from '../worker/index.js';
 import { openDB } from './db.mjs';
+import { buildEditor } from '../scripts/build-editor.mjs';
 
 const root=resolve('public'),port=Number(process.env.PORT||4321),origin=`http://127.0.0.1:${port}`;
 await mkdir('.local',{recursive:true});
+await buildEditor('.local/editor-toolkit.js');
 const DB=openDB(resolve('.local/oblique.sqlite'));
 const sessions=new Set(),loginNonce=randomBytes(24).toString('hex');
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.svg':'image/svg+xml','.ico':'image/x-icon','.woff2':'font/woff2','.json':'application/json'};
 const assets={async fetch(request){
   let pathname=decodeURIComponent(new URL(request.url).pathname);
+  if(pathname==='/editor-toolkit.js')return new Response(await readFile('.local/editor-toolkit.js'),{headers:{'Content-Type':'text/javascript; charset=utf-8'}});
   if(pathname==='/')pathname='/index.html';
   if(pathname==='/admin')pathname='/admin.html';
   const path=resolve(root,'.'+pathname);
