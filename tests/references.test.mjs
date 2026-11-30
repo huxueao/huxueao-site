@@ -78,10 +78,10 @@ test('existing databases migrate once without changing entries or media', () => 
     const original = db.prepare('SELECT * FROM entries').get(); db.close(); db = undefined;
     for (let i=0;i<2;i++) {
       db = openDB(path).raw;
-      const {references_text,...after} = db.prepare('SELECT * FROM entries').get();
-      assert.deepEqual(after,{...original}); assert.equal(references_text,'');
+      const {references_text,body_format,...after} = db.prepare('SELECT * FROM entries').get();
+      assert.deepEqual(after,{...original}); assert.equal(references_text,'');assert.equal(body_format,'markdown');
       assert.deepEqual(db.prepare('SELECT bytes FROM media').get().bytes,new Uint8Array([1,2,3]));
-      assert.equal(db.prepare('SELECT count(*) AS n FROM d1_migrations').get().n,2);
+      assert.equal(db.prepare('SELECT count(*) AS n FROM d1_migrations').get().n,3);
       db.close(); db = undefined;
     }
   } finally { db?.close(); rmSync(dir,{recursive:true,force:true}); }

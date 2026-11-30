@@ -7,7 +7,7 @@ Hu Xueao's personal website: writing, projects, and the playable Strata card gam
 - Home, Writing, Projects, and individual posts. Old `/experiments`, `/index`, and `/about` links redirect to their replacements.
 - English/Chinese interface toggle, remembered in this browser. Article text stays in the language its author wrote it.
 - A draggable floating face, with hover and drag expressions. Arrow keys also move it. It has no chat or search function.
-- Owner editor at `/admin`: Markdown, preview, drafts, publishing, tags, cover uploads, local recovery, and conflict detection. Switching interface language preserves unsaved edits.
+- Owner editor at `/admin`: visual rich text, tables, images, references, preview, drafts, publishing, tags, local recovery, and conflict detection. Switching interface language preserves unsaved edits.
 - **Strata** at `/play/strata`: three preset decks, private hands and decks, a shared 30-card mine, digging, crew combat, scoring, mulligan, and local saves.
 - An interactive practice match teaches digging, playing crew, turn order, and combat without replacing a saved match. Card categories have names and colors; original pixel sprites and short particles accompany actions. Reduced-motion preferences are respected.
 - Cloudflare D1 stores publication content. Signed Cloudflare Access JWTs protect the editor and its API. Production has no development login bypass.
@@ -28,7 +28,7 @@ Open **http://127.0.0.1:4321**. The local owner login is **http://127.0.0.1:4321
 The existing Pages project is `huxueao-site`, connected to GitHub and **huxueao.com**. A push to `main` triggers production deployment. Other branches create previews.
 
 - Build command: `npm run build:pages`; output: `dist`; Node: 24.
-- The build bundles `worker/index.js` as `dist/_worker.js`, copies only `public/`, and routes requests through the Worker. Development credentials are never deployed.
+- The build bundles `worker/index.js` as `dist/_worker.js`, copies `public/`, bundles the editor dependencies as `dist/editor-toolkit.js`, and routes requests through the Worker. Development credentials are never deployed.
 - Production D1 is `oblique`; preview D1 is `oblique-preview`. Both databases and the initial schema already exist. Keep their names and bindings in `wrangler.jsonc`; do not recreate them. Future migrations: `npm run db:remote`, or `npx wrangler d1 migrations apply oblique-preview --remote --env preview` for preview.
 - Owner login uses Cloudflare Access at `https://huxueao.cloudflareaccess.com`. Its self-hosted application protects `huxueao.com/admin*` and `huxueao.com/api/admin/*` with an Allow policy for the owner's email. The Worker independently verifies signature, issuer, audience, expiration, and owner email. Unprotected alternate hostnames cannot bypass this verification.
 
@@ -44,15 +44,27 @@ Production owner login is configured. Preview has a separate database and remain
 
 Run `npm run deploy:preview` for a manual preview, or merge a verified branch into `main` for the existing Git deployment. `npm run deploy:production` is also available for explicitly authorized manual releases. Verify public pages, game, content API, and the owner login redirect after publishing. Both environments fail closed if their Worker cannot execute.
 
+## Writing and formatting
+
+The visual editor supports bold, italic, underline, strikethrough, three heading levels, font sizes from 14 to 48 px, left/centre/right/justified alignment, bullet and numbered lists, quotes, links, code blocks and dividers. Select text and use the toolbar, or use Ctrl/Cmd+B, I, U and Z. Table insertion lets you choose rows, columns and a header row. Inside a table, the table menu adds/removes rows and columns, toggles headers, merges selected cells, splits cells and removes the table. Drag across cells to select several.
+
+Pasting formatted text and tables preserves common inline styles. Unsupported page elements and styles are removed. Clipboard HTML is parsed as data before being passed to the editor, retaining the site's existing content security policy. This is an article editor, not a full Word layout engine or DOCX import tool.
+
+Existing Markdown is displayed visually without rewriting its stored text. Previewing, switching language, or changing metadata leaves it unchanged. Editing the visual body stores a structured rich-text document; its toolbar and undo/redo handle formatting afterwards. Markdown source mode remains available until a body is edited visually. The server validates document nodes, links, attributes and size, and the reader uses a shared renderer with fixed CSS classes. An old editor tab cannot overwrite a rich post as Markdown.
+
+Apply migrations/0003_rich_text.sql to each database **before deploying the new Worker**. It adds body_format with the default markdown; existing bodies, references and images are unchanged. Use the preview migration command above first, verify the preview, then apply production before merging. The local server applies migrations automatically and builds its local editor bundle on startup. Restart it after changing dependencies or editor/toolkit.js.
+
+The editor uses locally bundled open-source Tiptap/ProseMirror and parse5. No paid editor service, API key or AI call is involved. Run npm run test:rich-editor-browser against a local server for formatting, table operations, real clipboard HTML, recovery, legacy content, publication and bilingual/mobile checks.
+
 ## Images in articles
 
-In the owner editor, place the cursor in the text and choose **Add image**, paste a copied image/screenshot, or drop a file. Multiple files are inserted in order. Image blocks show the actual image while writing, with small/medium/full width, left/centre/right alignment, captions, optional screen-reader descriptions, move/remove, and undo/redo. Preview uses the same renderer as the public article. Markdown mode remains available and older text stays compatible.
+In the owner editor, place the cursor in the text and choose **Add image**, paste a copied image/screenshot, or drop a file. Multiple files are inserted in order. Image blocks show the actual image while writing, with small/medium/full width, left/centre/right alignment, captions, optional screen-reader descriptions, move/remove, and undo/redo. Preview uses the same renderer as the public article. Click an image to change its size, alignment, caption or description, or to move/remove it. Older Markdown images remain compatible.
 
-PNG, JPEG and WebP inputs can be up to 20 MB. Files over the existing 1 MB upload limit are resized/compressed in the browser before uploading; GIFs keep their animation and must be at most 1 MB. Each batch accepts up to 12 files. Saving and article switching wait for pending uploads; partial batch failures preserve successful images and existing text. Images copied as actual clipboard files can be pasted; copying arbitrary web-page HTML does not import its remote images.
+PNG, JPEG and WebP inputs can be up to 20 MB. Files over the existing 1 MB upload limit are resized/compressed in the browser before uploading; GIFs keep their animation and must be at most 1 MB. Each batch accepts up to 12 files. Saving and article switching wait for pending uploads; partial batch failures preserve successful images and existing text. Images copied as actual clipboard files can be pasted; safe image URLs in pasted HTML remain remote images and are not copied into site storage.
 
-Uploads reuse the authenticated, origin-checked /api/admin/media endpoint and existing D1 media table. No new service, schema or hosting binding is required. Media URLs are public opaque /media/UUID URLs, as with cover uploads; unpublished article text remains restricted to the editor. Removing an image from an article does not delete its stored file or break another article using it.
+Uploads reuse the authenticated, origin-checked /api/admin/media endpoint and existing D1 media table. Image uploads need no new service or hosting binding. Media URLs are public opaque /media/UUID URLs, as with cover uploads; unpublished article text remains restricted to the editor. Removing an image from an article does not delete its stored file or break another article using it.
 
-Image lines use standard ![description](<url> "caption") syntax with an optional {size=medium align=center} suffix. Only fixed size/alignment choices are rendered as CSS classes. Raw HTML is escaped; image URLs allow local paths or HTTPS and reject credentials, scripts, SVG data URLs and protocol-relative links. Code blocks and inline code do not render image syntax.
+Legacy Markdown image lines use standard ![description](<url> "caption") syntax with an optional {size=medium align=center} suffix; rich documents store these attributes as image nodes. Only fixed size/alignment choices are rendered as CSS classes. Raw HTML is escaped; image URLs allow local paths or HTTPS and reject credentials, scripts, SVG data URLs and protocol-relative links. Code blocks and inline code do not render image syntax.
 
 Run npm run test:editor-browser with the local server running for cursor insertion, real system clipboard paste, drop/batch ordering, image controls, undo, upload failure/locking, compression, exact save/reload, public rendering, mobile and bilingual checks. The mutation suite requires a loopback server and never creates test articles on production.
 

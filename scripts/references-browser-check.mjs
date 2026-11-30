@@ -19,7 +19,7 @@ await fs.mkdir('.local/screenshots',{recursive:true});
 try{
   await page.goto(base+'/dev/login');await page.getByRole('button',{name:'Enter local workspace'}).click();
   await page.getByLabel('Title',{exact:true}).fill('A place for references');await page.getByLabel('URL slug',{exact:true}).fill(slug);
-  await page.locator('[data-body-text]').first().fill(body);
+  await page.locator('.rich-document').fill(body);
   await page.evaluate(text=>navigator.clipboard.writeText(text),refs);await input().focus();await page.keyboard.press('Control+V');
   assert.equal(await input().inputValue(),refs);
   await page.locator('[data-editor-mode="preview"]').click();
@@ -27,10 +27,10 @@ try{
   assert.equal(await preview.count(),1);assert.equal(await preview.getAttribute('open'),null);
   await preview.locator('summary').click();assert.equal(await preview.locator('li').count(),3);
   assert.equal(await preview.locator('a').count(),2);
-  await save('Save draft');entryId=await page.locator('[name="id"]').inputValue();
+  await save('Save draft');entryId=await page.locator('[name="id"]').inputValue();const savedBody=await page.locator('#body').inputValue();
   assert.ok(!(await(await page.request.get(base+'/api/content')).json()).entries.some(e=>e.slug===slug));
   await page.reload();await page.locator(`[data-entry="${entryId}"]`).click();assert.equal(await input().inputValue(),refs);
-  assert.equal(await page.locator('#body').inputValue(),body);
+  assert.equal(await page.locator('#body').inputValue(),savedBody);
   // An unsaved paste is recovered, including the references field.
   const recovered=refs+'\n4. An unsaved source.';await input().fill(recovered);
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('oblique-editor-recovery-v1')).references_text),recovered);
