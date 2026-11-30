@@ -23,3 +23,10 @@ The coin changes were requested on 2026-11-24 for the next website update and ar
 - Remove the height-based width cap. Use a full-width board, compact title/asset row, score header, and simple controls; preserve pixel aspect ratio on resize.
 - On touch devices, require landscape to play. Rotating to portrait pauses and saves; rotating back waits for Resume.
 - Upgrade v2/v3 saves at the last completed candle; v4 saves preserve exact position and camera.
+
+## Article images - 2026-12-01
+
+- Add, paste or drop images at the body cursor, including multiple files.
+- Show image blocks while writing; add captions, sizes, alignment and screen-reader descriptions; move, remove, undo and redo.
+- Keep existing Markdown and public text rendering compatible; preview matches published articles.
+- Compress large still images locally and reuse the existing authenticated upload storage. No database migration or additional hosting service.
