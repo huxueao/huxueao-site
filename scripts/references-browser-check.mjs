@@ -1,0 +1,73 @@
+import {chromium} from '@playwright/test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {DatabaseSync} from 'node:sqlite';
+
+const base=process.env.TEST_BASE||'http://127.0.0.1:4323';
+if(new URL(base).hostname!=='127.0.0.1')throw Error('References mutation checks only run against the local server.');
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+const context=await browser.newContext({viewport:{width:1440,height:1000},permissions:['clipboard-read','clipboard-write']});
+const page=await context.newPage(),slug='janus-references-check-'+Date.now(),errors=[];
+context.on('page',p=>p.on('pageerror',e=>errors.push(e.message)));
+page.on('pageerror',e=>errors.push(e.message));
+let entryId;
+const refs='1. Norman, D. (2013). The Design of Everyday Things.\n2. [MDN: Details](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details)\n3. A source with a long address. https://example.com/papers/'+('a-long-title-'.repeat(14));
+const body='## A small detail\n\nThe main text stays easy to read. Sources sit below it, ready when you need them.\n\nA reader can open the references without leaving the article.';
+const input=()=>page.locator('[name="references_text"]');
+const save=async name=>{await page.getByRole('button',{name,exact:true}).click();await page.getByText(name==='Save draft'||name==='Move to draft'?'Draft saved.':'Published.',{exact:true}).waitFor();};
+await fs.mkdir('.local/screenshots',{recursive:true});
+try{
+  await page.goto(base+'/dev/login');await page.getByRole('button',{name:'Enter local workspace'}).click();
+  await page.getByLabel('Title',{exact:true}).fill('A place for references');await page.getByLabel('URL slug',{exact:true}).fill(slug);
+  await page.locator('[data-body-text]').first().fill(body);
+  await page.evaluate(text=>navigator.clipboard.writeText(text),refs);await input().focus();await page.keyboard.press('Control+V');
+  assert.equal(await input().inputValue(),refs);
+  await page.locator('[data-editor-mode="preview"]').click();
+  const preview=page.locator('#body-preview .article-references');
+  assert.equal(await preview.count(),1);assert.equal(await preview.getAttribute('open'),null);
+  await preview.locator('summary').click();assert.equal(await preview.locator('li').count(),3);
+  assert.equal(await preview.locator('a').count(),2);
+  await save('Save draft');entryId=await page.locator('[name="id"]').inputValue();
+  assert.ok(!(await(await page.request.get(base+'/api/content')).json()).entries.some(e=>e.slug===slug));
+  await page.reload();await page.locator(`[data-entry="${entryId}"]`).click();assert.equal(await input().inputValue(),refs);
+  assert.equal(await page.locator('#body').inputValue(),body);
+  // An unsaved paste is recovered, including the references field.
+  const recovered=refs+'\n4. An unsaved source.';await input().fill(recovered);
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('oblique-editor-recovery-v1')).references_text),recovered);
+  page.once('dialog',dialog=>dialog.accept());await page.reload();
+  await page.getByText('Recovered unsaved edits.',{exact:true}).waitFor();assert.equal(await input().inputValue(),recovered);
+  await input().fill(refs);await save('Save draft');
+  await page.locator('[data-editor-mode="preview"]').click();
+  await page.locator('#body-preview .article-references summary').click();
+  await page.locator('[data-language]').click();assert.equal(await page.locator('#references-label').textContent(),'参考资料');
+  assert.ok((await page.locator('#body-preview .article-references summary').textContent()).startsWith('参考资料'));
+  assert.equal(await input().inputValue(),refs);await page.locator('[data-language]').click();
+  await input().scrollIntoViewIfNeeded();await page.screenshot({path:'.local/screenshots/references-editor.png'});
+  await save('Publish');
+  const reader=await context.newPage();await reader.goto(base+'/entry/'+slug);
+  const panel=reader.locator('.article-references'),summary=panel.locator('summary');await summary.waitFor();
+  assert.equal(await panel.getAttribute('open'),null);
+  assert.equal(await panel.evaluate(el=>el.previousElementSibling.className),'prose');
+  await summary.focus();await reader.keyboard.press('Enter');assert.notEqual(await panel.getAttribute('open'),null);
+  assert.equal(await panel.locator('li').count(),3);assert.equal(await panel.locator('a').first().getAttribute('target'),'_blank');
+  const typography=await reader.evaluate(()=>({body:getComputedStyle(document.querySelector('.prose')).fontFamily,references:getComputedStyle(document.querySelector('.article-references')).fontFamily}));
+  assert.notEqual(typography.body,typography.references);
+  await reader.screenshot({path:'.local/screenshots/references-article-desktop.png',fullPage:true});
+  await summary.focus();await reader.keyboard.press('Space');assert.equal(await panel.getAttribute('open'),null);
+  await reader.locator('[data-language]').click();assert.ok((await summary.textContent()).startsWith('参考资料'));
+  await reader.setViewportSize({width:390,height:844});await summary.click();
+  assert.ok(await reader.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await reader.screenshot({path:'.local/screenshots/references-article-mobile.png',fullPage:true});
+  await reader.close();
+  await page.setViewportSize({width:390,height:844});await input().scrollIntoViewIfNeeded();
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await page.screenshot({path:'.local/screenshots/references-editor-mobile.png'});
+  await input().fill('');await save('Update post');
+  const empty=await context.newPage();await empty.goto(base+'/entry/'+slug);await empty.locator('.article .prose').waitFor();
+  assert.equal(await empty.locator('.article-references').count(),0);await empty.close();
+  await save('Move to draft');assert.deepEqual(errors,[]);
+  console.log('References browser checks passed: real paste, draft privacy, save/reload, local recovery, bilingual preview, publish/clear, default collapse, keyboard toggling, links, distinct typography, and mobile layout.');
+}finally{
+  await browser.close();
+  if(entryId){const db=new DatabaseSync('.local/oblique.sqlite');try{db.prepare('DELETE FROM entries WHERE id=? AND slug=?').run(entryId,slug);}finally{db.close();}}
+}

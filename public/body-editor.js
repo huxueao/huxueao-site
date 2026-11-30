@@ -2,7 +2,7 @@ import {escapeHTML as esc,markdown} from './format.js';
 import {imageMarkdown,splitImageBlocks} from './images.js';
 import {t} from './i18n.js';
 
-export function createBodyEditor({source,root,preview,toolbar,upload,onChange,onBusy,onError}){
+export function createBodyEditor({source,root,preview,toolbar,upload,onChange,onBusy,onError,renderPreview=markdown}){
   let blocks=[],selection={start:0,end:0},mode='write',busy=false,history=[''],cursor=0,lastTyping=0;
   const fileInput=toolbar.querySelector('[data-body-files]'),status=toolbar.querySelector('[data-image-status]');
   const textLabels=()=>[t('Article body','文章正文'),t('Continue writing…','继续写正文……')];
@@ -25,7 +25,7 @@ export function createBodyEditor({source,root,preview,toolbar,upload,onChange,on
   }
   function show(){
     root.hidden=mode!=='write';source.hidden=mode!=='source';preview.hidden=mode!=='preview';
-    if(mode==='preview')preview.innerHTML=markdown(source.value);
+    if(mode==='preview')preview.innerHTML=renderPreview(source.value);
     if(mode==='write')root.querySelectorAll('[data-body-text]').forEach(fit);
     updateButtons();
   }

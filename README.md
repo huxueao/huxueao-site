@@ -56,6 +56,16 @@ Image lines use standard ![description](<url> "caption") syntax with an optional
 
 Run npm run test:editor-browser with the local server running for cursor insertion, real system clipboard paste, drop/batch ordering, image controls, undo, upload failure/locking, compression, exact save/reload, public rendering, mobile and bilingual checks. The mutation suite requires a loopback server and never creates test articles on production.
 
+## References in articles
+
+The editor has a separate **References** field below the body. Paste one reference per line, or leave a blank line between references that span several lines. Copied numbered/bulleted lists are supported. Plain HTTP(S) URLs become links; `[label](https://example.com)` is also supported. Other text, including HTML, stays plain text. The preview and public article share the same renderer.
+
+References appear below the body in smaller sans-serif type with a numbered list. The section starts collapsed, works with mouse or keyboard, and follows the English/Chinese interface setting. An empty field produces no section. Draft saves, publishing, editing and local recovery include references. An older editor that omits the new field preserves existing references; an explicit empty value clears them.
+
+Apply `migrations/0002_article_references.sql` to preview and production **before deploying the updated Worker**. It adds the `references_text` column with an empty default; existing article bodies and media are unchanged. Use the migration commands above, first preview then production. The local server now tracks and applies migration files on startup, including upgrades of existing local databases.
+
+Run `npm run test:references-browser` against the local server for real clipboard paste, save/reload, recovery, preview, publishing, links, keyboard collapse, empty sections, bilingual labels, and mobile layout. This suite removes its own local test article afterwards. Unit tests also cover database upgrades, validation, old-editor compatibility and escaping.
+
 ## Verification
 
 ```sh

@@ -19,7 +19,8 @@
     "db:remote": "wrangler d1 migrations apply oblique --remote",
     "test:flight-browser": "node scripts/flight-browser-check.mjs",
     "data:flight": "node scripts/refresh-flight-snapshot.mjs",
-    "test:editor-browser": "node scripts/editor-browser-check.mjs"
+    "test:editor-browser": "node scripts/editor-browser-check.mjs",
+    "test:references-browser": "node scripts/references-browser-check.mjs"
   },
   "dependencies": {
     "jose": "^6.1.0"
