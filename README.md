@@ -44,6 +44,18 @@ Production owner login is configured. Preview has a separate database and remain
 
 Run `npm run deploy:preview` for a manual preview, or merge a verified branch into `main` for the existing Git deployment. `npm run deploy:production` is also available for explicitly authorized manual releases. Verify public pages, game, content API, and the owner login redirect after publishing. Both environments fail closed if their Worker cannot execute.
 
+## Images in articles
+
+In the owner editor, place the cursor in the text and choose **Add image**, paste a copied image/screenshot, or drop a file. Multiple files are inserted in order. Image blocks show the actual image while writing, with small/medium/full width, left/centre/right alignment, captions, optional screen-reader descriptions, move/remove, and undo/redo. Preview uses the same renderer as the public article. Markdown mode remains available and older text stays compatible.
+
+PNG, JPEG and WebP inputs can be up to 20 MB. Files over the existing 1 MB upload limit are resized/compressed in the browser before uploading; GIFs keep their animation and must be at most 1 MB. Each batch accepts up to 12 files. Saving and article switching wait for pending uploads; partial batch failures preserve successful images and existing text. Images copied as actual clipboard files can be pasted; copying arbitrary web-page HTML does not import its remote images.
+
+Uploads reuse the authenticated, origin-checked /api/admin/media endpoint and existing D1 media table. No new service, schema or hosting binding is required. Media URLs are public opaque /media/UUID URLs, as with cover uploads; unpublished article text remains restricted to the editor. Removing an image from an article does not delete its stored file or break another article using it.
+
+Image lines use standard ![description](<url> "caption") syntax with an optional {size=medium align=center} suffix. Only fixed size/alignment choices are rendered as CSS classes. Raw HTML is escaped; image URLs allow local paths or HTTPS and reject credentials, scripts, SVG data URLs and protocol-relative links. Code blocks and inline code do not render image syntax.
+
+Run npm run test:editor-browser with the local server running for cursor insertion, real system clipboard paste, drop/batch ordering, image controls, undo, upload failure/locking, compression, exact save/reload, public rendering, mobile and bilingual checks. The mutation suite requires a loopback server and never creates test articles on production.
+
 ## Verification
 
 ```sh
