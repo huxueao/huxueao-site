@@ -1,3 +1,4 @@
+import {renderReferences} from './references.js';
 import {createBodyEditor} from './body-editor.js';
 import {prepareImage} from './image-upload.js';
 import {escapeHTML as esc,markdown,date} from './format.js';
@@ -7,7 +8,9 @@ const labels={editor:['Editor','编辑器'],signout:['Sign out','退出登录'],
 let entries=[],dirty=false,busy=false,uploading=false,pendingSwitch=null,email='',currentStatus='draft',saveState=()=>t('Not saved','尚未保存');
 let bodyEditor;
 Object.assign(labels,{write:['Write','编辑'],sourceLabel:['Markdown source','Markdown 源码'],sourceMode:['Markdown','Markdown'],preview:['Preview','预览'],addImage:['Add image','插入图片'],undo:['Undo','撤销'],redo:['Redo','重做'],imageHelp:['Click where you want an image, then paste, drag a file, or choose Add image. Large photos are resized automatically.','将光标放到需要插图的位置，然后粘贴、拖入文件或点击“插入图片”。大图会自动压缩。']});
+Object.assign(labels,{references:['References','参考资料'],referencesHelp:['Paste one reference per line. For a reference with several lines, leave a blank line before the next one. Links are clickable. This section appears below the post, closed until clicked.','每条参考资料单独一行；同一条有多行时，用空行分隔。网址可以点击。此区域显示在正文下方，默认收起，点击展开。']});
 const recoveryKey='oblique-editor-recovery-v1',field=name=>form.elements.namedItem(name);
+function previewBody(body){return markdown(body)+renderReferences(field('references_text').value,t('References','参考资料'));}
 function kindName(kind){return kind==='project'?t('Project','项目'):kind==='fragment'?t('Note','随笔'):t('Article','文章');}
 function updateText(){
   document.documentElement.lang=getLanguage()==='zh'?'zh-CN':'en';document.title=t('Editor — Janus','编辑器 — Janus');
@@ -21,15 +24,15 @@ function updateText(){
 }
 async function api(path,options={}){const r=await fetch(path,options);let d;try{d=await r.json();}catch{throw new Error(t('Reload the page and sign in again.','请刷新页面并重新登录。'));}if(!r.ok)throw new Error(d.error||t('Request failed.','请求失败。'));return d;}
 function errorText(err){const translations={'This entry changed in another tab. Reload it before saving.':'此内容已在其他页面更新，请重新加载后再保存。','That slug is already in use.':'这个网址标识已经被使用，请换一个。','Use lowercase letters, numbers and hyphens in the slug.':'网址标识只能包含小写英文字母、数字和连字符。','Links must use HTTPS.':'链接必须使用 HTTPS。','Your session could not be verified. Please sign in again.':'登录状态已失效，请重新登录。'};return t(err.message,translations[err.message]||(/[㐀-鿿]/.test(err.message)?err.message:'操作未完成，请检查输入或重新登录。'));}
-function data(){return {id:field('id').value,updated_at:field('updated_at').value,kind:field('kind').value,title:field('title').value,slug:field('slug').value,excerpt:field('excerpt').value,body:field('body').value,tags:field('tags').value.split(/[,，]/).map(x=>x.trim()).filter(Boolean),featured:field('featured').checked,cover_url:field('cover_url').value,demo_url:field('demo_url').value,source_url:field('source_url').value};}
+function data(){return {id:field('id').value,updated_at:field('updated_at').value,kind:field('kind').value,title:field('title').value,slug:field('slug').value,excerpt:field('excerpt').value,body:field('body').value,references_text:field('references_text').value,tags:field('tags').value.split(/[,，]/).map(x=>x.trim()).filter(Boolean),featured:field('featured').checked,cover_url:field('cover_url').value,demo_url:field('demo_url').value,source_url:field('source_url').value};}
 function recoveryClear(){try{localStorage.removeItem(recoveryKey);}catch{}}
-function changed(){dirty=true;saveState=()=>t('Unsaved · recovery copy saved locally','尚未保存 · 已在本地暂存');try{localStorage.setItem(recoveryKey,JSON.stringify(data()));}catch{saveState=()=>t('Unsaved · local recovery unavailable','尚未保存 · 无法本地暂存');}stateLabel.textContent=saveState();if(!document.querySelector('#body-preview').hidden)document.querySelector('#body-preview').innerHTML=markdown(field('body').value);}
+function changed(){dirty=true;saveState=()=>t('Unsaved · recovery copy saved locally','尚未保存 · 已在本地暂存');try{localStorage.setItem(recoveryKey,JSON.stringify(data()));}catch{saveState=()=>t('Unsaved · local recovery unavailable','尚未保存 · 无法本地暂存');}stateLabel.textContent=saveState();if(!document.querySelector('#body-preview').hidden)document.querySelector('#body-preview').innerHTML=previewBody(field('body').value);}
 function list(){document.querySelector('#entry-list').innerHTML=entries.length?entries.map(e=>`<button class="admin-entry" data-entry="${esc(e.id)}" aria-current="${e.id===field('id').value}"><strong>${esc(e.title)}</strong><small>${e.status==='published'?t('Published','已发布'):t('Draft','草稿')} · ${kindName(e.kind)}<br>${esc(date(e.updated_at,getLanguage()))}</small></button>`).join(''):`<p class="empty">${t('Your posts will appear here. Drafts stay private.','你的内容会显示在这里，草稿仅自己可见。')}</p>`;}
 function fill(e={}){
-  form.reset();for(const name of ['id','updated_at','kind','title','slug','excerpt','body','cover_url','demo_url','source_url'])field(name).value=e[name]||(name==='kind'?'article':'');
+  form.reset();for(const name of ['id','updated_at','kind','title','slug','excerpt','body','references_text','cover_url','demo_url','source_url'])field(name).value=e[name]||(name==='kind'?'article':'');
   delete field('slug').dataset.manual;field('tags').value=(e.tags||[]).join(', ');field('featured').checked=!!e.featured;dirty=false;errorBox.hidden=true;currentStatus=e.status||'draft';
   saveState=()=>e.id?`${e.status==='published'?t('Published','已发布'):t('Draft','草稿')} · ${date(e.updated_at,getLanguage())}`:t('Not saved','尚未保存');
-  document.querySelector('#project-fields').hidden=field('kind').value!=='project';const view=document.querySelector('#view-entry');view.hidden=e.status!=='published';view.href='/entry/'+e.slug;document.querySelector('#body-preview').innerHTML=markdown(e.body||'');bodyEditor?.load();updateText();
+  document.querySelector('#project-fields').hidden=field('kind').value!=='project';const view=document.querySelector('#view-entry');view.hidden=e.status!=='published';view.href='/entry/'+e.slug;document.querySelector('#body-preview').innerHTML=previewBody(e.body||'');bodyEditor?.load();updateText();
 }
 function switchEntry(e){if(busy||uploading)return;if(dirty){pendingSwitch=e;document.querySelector('#switch-dialog').showModal();}else fill(e);}
 document.querySelector('#new-entry').addEventListener('click',()=>switchEntry({}));
@@ -43,7 +46,7 @@ function lockEditor(){const locked=busy||uploading;form.querySelectorAll('input,
 let stateBeforeUpload;
 function uploadState(value){uploading=value;if(value){stateBeforeUpload=saveState;errorBox.hidden=true;saveState=()=>t('Uploading images…','正在上传图片……');}else{saveState=dirty?()=>t('Unsaved changes','更改尚未保存'):stateBeforeUpload;}stateLabel.textContent=saveState();lockEditor();}
 async function uploadFile(file){const blob=await prepareImage(file);return api('/api/admin/media',{method:'POST',headers:{'Content-Type':blob.type},body:blob});}
-bodyEditor=createBodyEditor({source:field('body'),root:document.querySelector('#body-editor'),preview:document.querySelector('#body-preview'),toolbar:document.querySelector('.editor-toolbar'),upload:uploadFile,onChange:changed,onBusy:uploadState,onError:message=>{errorBox.textContent=message;errorBox.hidden=false;}});
+bodyEditor=createBodyEditor({source:field('body'),root:document.querySelector('#body-editor'),preview:document.querySelector('#body-preview'),toolbar:document.querySelector('.editor-toolbar'),upload:uploadFile,renderPreview:previewBody,onChange:changed,onBusy:uploadState,onError:message=>{errorBox.textContent=message;errorBox.hidden=false;}});
 document.querySelector('#cover-upload').addEventListener('change',async e=>{const file=e.target.files[0];if(!file||busy||uploading)return;uploadState(true);try{const result=await uploadFile(file);field('cover_url').value=result.url;changed();}catch(err){errorBox.textContent=err.message;errorBox.hidden=false;}finally{e.target.value='';uploadState(false);}});
 window.addEventListener('beforeunload',e=>{if(dirty||uploading){e.preventDefault();e.returnValue='';}});
 bindLanguageButton();window.addEventListener('janus:language',updateText);updateText();

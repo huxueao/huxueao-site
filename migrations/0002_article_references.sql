@@ -1,0 +1,1 @@
+ALTER TABLE entries ADD COLUMN references_text TEXT NOT NULL DEFAULT '';

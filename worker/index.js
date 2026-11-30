@@ -45,6 +45,7 @@ export function validateEntry(data) {
   if (typeof data.slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(data.slug) || data.slug.length > 120) throw new Error('Use lowercase letters, numbers and hyphens in the slug.');
   if (!['draft', 'published'].includes(data.status)) throw new Error('Choose draft or published.');
   if (typeof data.body !== 'string' || data.body.length > 120_000) throw new Error('The entry is too long.');
+  if (data.references_text !== undefined && (typeof data.references_text !== 'string' || data.references_text.length > 30_000)) throw new Error('Keep references under 30,000 characters.');
   if (typeof data.excerpt !== 'string' || data.excerpt.length > 500) throw new Error('Keep the summary under 500 characters.');
   if (!Array.isArray(data.tags) || data.tags.length > 8 || data.tags.some(t => typeof t !== 'string' || t.length > 32)) throw new Error('Use up to eight short tags.');
   return { ...data, title: data.title.trim(), tags: [...new Set(data.tags.map(t => t.trim()).filter(Boolean))], featured: data.featured ? 1 : 0,
@@ -125,8 +126,8 @@ async function dispatch(request, env, authenticate) {
     const id = crypto.randomUUID(), timestamp = now();
     const existing = await env.DB.prepare('SELECT id FROM entries WHERE slug = ?').bind(data.slug).first();
     if (existing) return json({ error: 'That URL slug is already in use.' }, 409);
-    await env.DB.prepare('INSERT INTO entries (id,kind,slug,title,excerpt,body,tags,status,featured,cover_url,demo_url,source_url,created_at,updated_at,published_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
-      .bind(id,data.kind,data.slug,data.title,data.excerpt,data.body,JSON.stringify(data.tags),data.status,data.featured,data.cover_url,data.demo_url,data.source_url,timestamp,timestamp,data.status === 'published' ? timestamp : null).run();
+    await env.DB.prepare('INSERT INTO entries (id,kind,slug,title,excerpt,body,references_text,tags,status,featured,cover_url,demo_url,source_url,created_at,updated_at,published_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+      .bind(id,data.kind,data.slug,data.title,data.excerpt,data.body,data.references_text ?? '',JSON.stringify(data.tags),data.status,data.featured,data.cover_url,data.demo_url,data.source_url,timestamp,timestamp,data.status === 'published' ? timestamp : null).run();
     return json({ entry: publicEntry(await env.DB.prepare('SELECT * FROM entries WHERE id = ?').bind(id).first()) }, 201);
   }
   const entryMatch = path.match(/^\/api\/admin\/entries\/([a-zA-Z0-9-]+)$/);
@@ -140,8 +141,8 @@ async function dispatch(request, env, authenticate) {
     const duplicate = await env.DB.prepare('SELECT id FROM entries WHERE slug = ? AND id != ?').bind(data.slug,id).first();
     if (duplicate) return json({ error: 'That URL slug is already in use.' }, 409);
     const timestamp = new Date(Math.max(Date.now(), Date.parse(previous.updated_at) + 1)).toISOString();
-    const result = await env.DB.prepare('UPDATE entries SET kind=?,slug=?,title=?,excerpt=?,body=?,tags=?,status=?,featured=?,cover_url=?,demo_url=?,source_url=?,updated_at=?,published_at=? WHERE id=? AND updated_at=?')
-      .bind(data.kind,data.slug,data.title,data.excerpt,data.body,JSON.stringify(data.tags),data.status,data.featured,data.cover_url,data.demo_url,data.source_url,timestamp,data.status === 'published' ? (previous.published_at || timestamp) : previous.published_at,id,data.updated_at).run();
+    const result = await env.DB.prepare('UPDATE entries SET kind=?,slug=?,title=?,excerpt=?,body=?,references_text=?,tags=?,status=?,featured=?,cover_url=?,demo_url=?,source_url=?,updated_at=?,published_at=? WHERE id=? AND updated_at=?')
+      .bind(data.kind,data.slug,data.title,data.excerpt,data.body,data.references_text ?? previous.references_text ?? '',JSON.stringify(data.tags),data.status,data.featured,data.cover_url,data.demo_url,data.source_url,timestamp,data.status === 'published' ? (previous.published_at || timestamp) : previous.published_at,id,data.updated_at).run();
     if (!result.meta.changes) return json({ error: 'This entry changed in another tab. Reload it before saving.' }, 409);
     return json({ entry: publicEntry(await env.DB.prepare('SELECT * FROM entries WHERE id = ?').bind(id).first()) });
   }
