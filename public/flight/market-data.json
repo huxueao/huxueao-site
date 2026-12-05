@@ -1,26 +1,18 @@
 {
   "version": 2,
-  "windowStart": "2025-12-04",
-  "windowEnd": "2026-12-04",
-  "fetchedAt": "2026-12-04T10:39:51.760Z",
+  "windowStart": "2025-12-05",
+  "windowEnd": "2026-12-05",
+  "fetchedAt": "2026-12-05T02:26:56.620Z",
   "assets": [
     {
       "symbol": "NVDA",
       "source": "Yahoo Finance",
-      "sourceUrl": "https://finance.yahoo.com/quote/NVDA/history/?period1=1764806400&period2=1796380791",
+      "sourceUrl": "https://finance.yahoo.com/quote/NVDA/history/?period1=1764892800&period2=1796437616",
       "requestUrls": [
-        "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?period1=1764806400&period2=1796380791&interval=1d"
+        "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?period1=1764892800&period2=1796437616&interval=1d"
       ],
       "interval": "1d",
       "candles": [
-        {
-          "date": "2025-12-04",
-          "open": 181.62,
-          "high": 184.52,
-          "low": 179.96,
-          "close": 183.38,
-          "volume": 167364900
-        },
         {
           "date": "2025-12-05",
           "open": 183.89,
@@ -2019,27 +2011,27 @@
           "high": 152.33,
           "low": 146.1,
           "close": 150.57,
-          "volume": 264097100
+          "volume": 265504100
+        },
+        {
+          "date": "2026-12-04",
+          "open": 140.05,
+          "high": 141.18,
+          "low": 136.51,
+          "close": 138.81,
+          "volume": 341870600
         }
       ]
     },
     {
       "symbol": "TSLA",
       "source": "Yahoo Finance",
-      "sourceUrl": "https://finance.yahoo.com/quote/TSLA/history/?period1=1764806400&period2=1796380791",
+      "sourceUrl": "https://finance.yahoo.com/quote/TSLA/history/?period1=1764892800&period2=1796437616",
       "requestUrls": [
-        "https://query1.finance.yahoo.com/v8/finance/chart/TSLA?period1=1764806400&period2=1796380791&interval=1d"
+        "https://query1.finance.yahoo.com/v8/finance/chart/TSLA?period1=1764892800&period2=1796437616&interval=1d"
       ],
       "interval": "1d",
       "candles": [
-        {
-          "date": "2025-12-04",
-          "open": 449.94,
-          "high": 454.63,
-          "low": 445.39,
-          "close": 454.53,
-          "volume": 71906500
-        },
         {
           "date": "2025-12-05",
           "open": 453.03,
@@ -4038,27 +4030,27 @@
           "high": 430.5,
           "low": 418.08,
           "close": 424.76,
-          "volume": 24901600
+          "volume": 25044400
+        },
+        {
+          "date": "2026-12-04",
+          "open": 420.31,
+          "high": 424.57,
+          "low": 408.35,
+          "close": 410.65,
+          "volume": 31163200
         }
       ]
     },
     {
       "symbol": "AAPL",
       "source": "Yahoo Finance",
-      "sourceUrl": "https://finance.yahoo.com/quote/AAPL/history/?period1=1764806400&period2=1796380791",
+      "sourceUrl": "https://finance.yahoo.com/quote/AAPL/history/?period1=1764892800&period2=1796437616",
       "requestUrls": [
-        "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?period1=1764806400&period2=1796380791&interval=1d"
+        "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?period1=1764892800&period2=1796437616&interval=1d"
       ],
       "interval": "1d",
       "candles": [
-        {
-          "date": "2025-12-04",
-          "open": 284.1,
-          "high": 284.73,
-          "low": 278.59,
-          "close": 280.7,
-          "volume": 43989100
-        },
         {
           "date": "2025-12-05",
           "open": 280.54,
@@ -6057,7 +6049,15 @@
           "high": 349.49,
           "low": 343.72,
           "close": 346.85,
-          "volume": 33510000
+          "volume": 33543900
+        },
+        {
+          "date": "2026-12-04",
+          "open": 349.76,
+          "high": 350.92,
+          "low": 344.27,
+          "close": 345.87,
+          "volume": 34364000
         }
       ]
     },
@@ -6066,19 +6066,11 @@
       "source": "Coinbase Exchange",
       "sourceUrl": "https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles",
       "requestUrls": [
-        "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400&start=2025-12-04T00:00:00.000Z&end=2026-09-10T00:00:00.000Z",
-        "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400&start=2026-09-10T00:00:00.000Z&end=2026-12-04T10:39:51.000Z"
+        "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400&start=2025-12-05T00:00:00.000Z&end=2026-09-11T00:00:00.000Z",
+        "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400&start=2026-09-11T00:00:00.000Z&end=2026-12-05T02:26:56.000Z"
       ],
       "interval": "1d",
       "candles": [
-        {
-          "date": "2025-12-04",
-          "open": 93452.02,
-          "high": 94087.05,
-          "low": 90904.73,
-          "close": 92093.54,
-          "volume": 6198.20707297
-        },
         {
           "date": "2025-12-05",
           "open": 92093.7,
@@ -8990,6 +8982,14 @@
           "low": 50730.05,
           "close": 52752.73,
           "volume": 74332.14535962
+        },
+        {
+          "date": "2026-12-04",
+          "open": 52753.08,
+          "high": 53527.59,
+          "low": 41679,
+          "close": 45442.63,
+          "volume": 68675.0733401
         }
       ]
     }
