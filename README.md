@@ -1,6 +1,8 @@
 # Janus — huxueao.com
 
-Hu Xueao's personal website: writing, projects, and the playable Strata card game. A paper background, readable serif headings, a pixelated Janus silver coin, and a floating hand-drawn face. Built for the existing Cloudflare Pages project **`huxueao-site`**.
+Hu Xueao's personal website: writing, projects, and playable browser games. A Frutiger Aero desktop with aqua glass windows, a Windows-inspired taskbar, an aquarium containing a blocky Janus silver coin, and a floating plastic face. Articles keep a quiet white canvas and readable serif body text. Built for the existing Cloudflare Pages project **`huxueao-site`**.
+
+The shared visual theme is in `public/aero.css`; `aero-admin.css` styles the owner editor and `aero-mascot.css` styles the draggable assistant. The aquarium and landscape in `public/assets/aero/` are original AI-generated assets, optimized for web delivery. Decorative bubbles and hover effects respect reduced-motion preferences. The taskbar links navigate to real pages; it does not emulate window management.
 
 ## Features
 

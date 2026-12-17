@@ -1,0 +1,125 @@
+/* A quiet writing workspace inside the Janus Aero desktop. */
+body.admin-page {
+  --paper:#f7fcff; --ink:#163b55; --muted:#527086; --line:#aacbdc;
+  --sans:Tahoma,'Segoe UI','Microsoft YaHei',sans-serif;
+  min-height:100dvh;
+  background:radial-gradient(ellipse at 10% 0,#e0fafc,transparent 50%),linear-gradient(145deg,#b9e5ef,#dbeaf5 48%,#b6d8e9);
+  background-attachment:fixed; color:var(--ink); font:16px/1.6 var(--sans);
+}
+.admin-page::before,.admin-page::after{display:none}
+.admin-page .admin-shell{max-width:1440px;padding:26px 32px 72px}
+.admin-page .admin-header{gap:22px;padding:11px 22px;color:#fff;border:1px solid #2c79a6;border-radius:13px 13px 0 0;background:linear-gradient(#a7e4f5 0,#69bedf 8%,#318dbd 48%,#1678ac 49%,#369bc6);box-shadow:inset 0 1px 0 #f5feff,0 5px 20px #234f6926;text-shadow:0 1px 2px #124a6c}
+.admin-page .admin-header>[data-label=editor]{margin-right:auto;font-size:17px}
+.admin-page .footer-wordmark{display:inline-flex;align-items:center;gap:10px;color:#fff;font:700 25px/1.2 'Segoe UI',var(--sans);text-decoration:none;white-space:nowrap}
+.admin-page .footer-wordmark img{width:42px;height:42px;object-fit:contain}
+.admin-page .admin-header-actions{gap:20px}
+.admin-page .admin-header-actions>a{color:#fff;font-size:15px}
+.admin-page .admin-header .language-button{border:1px solid #eefaff99;border-radius:6px;color:#fff;background:linear-gradient(#ffffff2e,#0b67952e);box-shadow:inset 0 1px 0 #ffffff55}
+.admin-page .admin-header .language-button span{color:#fff}
+.admin-page #admin-identity{margin:0;border:1px solid #83b5cd;border-top:0;border-radius:0 0 12px 12px;padding:13px 22px;background:#f6fcffef;color:#365b70;font-size:14px;box-shadow:0 5px 20px #234f6912}
+.admin-page .admin-grid{grid-template-columns:248px minmax(0,1fr);gap:24px;margin-top:26px;align-items:start}
+.admin-page .entry-sidebar{padding:16px;border:1px solid #94b9d0;border-radius:10px;background:linear-gradient(#effaffee,#dbedf8e8);box-shadow:inset 0 1px 0 white,0 8px 22px #234f6912;position:sticky;top:20px}
+.admin-page .entry-sidebar>.button{margin-bottom:12px}
+.admin-page #entry-list{max-height:calc(100dvh - 170px);overflow:auto;scrollbar-color:#95bfd4 #e8f4f9}
+.admin-page .admin-entry{padding:15px 12px;border:1px solid transparent;border-bottom-color:#b8d1e1;border-radius:6px;background:transparent}
+.admin-page .admin-entry strong{font:600 16px/1.5 var(--sans)}
+.admin-page .admin-entry small{font:14px/1.6 var(--sans);color:#527086}
+.admin-page .admin-entry:hover{background:#f7fdff;border-color:#b1d5e7}
+.admin-page .admin-entry[aria-current=true]{background:linear-gradient(#effbff,#c5e9f9);border-color:#77aecb;box-shadow:inset 0 1px 0 #fff}
+.admin-page .entry-sidebar .empty{padding:12px 6px 6px;font-size:15px}
+.admin-page .admin-grid>main{padding:0 30px 28px;border:1px solid #88b0c8;border-radius:11px;background:#fff;box-shadow:inset 0 1px 0 #fff,0 12px 32px #234f691c;overflow:visible}
+.admin-page .editor-heading{margin:0 -30px 28px;padding:21px 30px;align-items:center;border-bottom:1px solid #afcddc;border-radius:10px 10px 0 0;background:linear-gradient(#fbfeff,#e6f3fb)}
+.admin-page .editor-heading h1{font:600 clamp(26px,3vw,34px)/1.25 'Segoe UI',var(--sans);letter-spacing:-.025em}
+.admin-page #save-state{max-width:42%;text-align:right;color:#526f81;font:14px/1.5 var(--sans)}
+.admin-page #editor label{font:600 15px/1.5 var(--sans);gap:7px;margin-bottom:23px}
+.admin-page #editor input:not([type=checkbox]),.admin-page #editor select,.admin-page #editor textarea{color:#163b55;border:1px solid #9ebacc;border-radius:5px;background-color:#fff;box-shadow:inset 0 1px 3px #224c5c0c;padding:11px 13px;font:16px/1.6 var(--sans)}
+.admin-page #editor input[name=title]{font:600 27px/1.4 var(--sans)}
+.admin-page #editor input:focus-visible,.admin-page #editor textarea:focus-visible,.admin-page #editor select:focus-visible{outline:3px solid #82c8ed;outline-offset:2px;border-color:#2a8ebc}
+.admin-page #editor input[type=checkbox]{accent-color:#208aba;width:18px;height:18px}
+.admin-page #editor select{padding-right:36px}
+.admin-page #editor input[type=file]{font-size:14px}
+.admin-page input::file-selector-button{border:1px solid #a0bfd0;border-radius:4px;padding:7px 10px;margin-right:10px;background:linear-gradient(white,#dfedf6);color:#214c66;font:inherit;cursor:pointer}
+.admin-page .button,.admin-page .rich-dialog button{border:1px solid #86aabf;border-radius:6px;color:#1d4e69;background:linear-gradient(#fff 0,#f1f9fd 47%,#dcecf7 49%,#eaf6fc);box-shadow:inset 0 1px 0 white,0 1px 2px #284e661c;min-height:43px;font:16px/1.4 var(--sans)}
+.admin-page .button:hover{color:#0b4569;border-color:#438fb9;background:linear-gradient(#fff,#cceafa)}
+.admin-page .button.primary,.admin-page .rich-dialog .button.primary{color:#102f14;border-color:#387e33;background:linear-gradient(#a8d96a,#78b743 46%,#529d30 48%,#69b13d);text-shadow:0 1px 0 #d8f4a9;box-shadow:inset 0 1px 0 #e0f8b2,0 1px 3px #345f2324}
+.admin-page .button.primary:hover{background:linear-gradient(#b4e478,#76bc45 46%,#56a334 48%,#79be48);border-color:#27682b}
+.admin-page #new-entry{color:#10364b;border-color:#347eaa;text-shadow:0 1px 0 #b8e8fa;background:linear-gradient(#79c3e8,#4ca3d0 46%,#288bbb 48%,#44a5d0);box-shadow:inset 0 1px 0 #b8edff}
+.admin-page #new-entry:hover{background:linear-gradient(#96d7f1,#4faed7 46%,#2795c3 48%,#5eb6de)}
+.admin-page .editor-toolbar{top:0;margin-top:7px;padding:8px 14px 0;border:1px solid #aac7d9;border-radius:7px 7px 0 0;background:linear-gradient(#f6fcff,#e7f1f8);box-shadow:0 2px 4px #254b6210}
+.admin-page .body-toolbar-main{gap:10px;padding:5px 0 10px}
+.admin-page .body-toolbar-main>strong{font-size:16px}
+.admin-page .body-mode{border-color:#9dbdce;border-radius:5px;overflow:hidden}
+.admin-page .body-mode button{border-radius:0;background:#fff9;font-size:14px}
+.admin-page .body-mode button[aria-pressed=true]{background:linear-gradient(#4da2cb,#287fa9);color:white;box-shadow:inset 0 1px 3px #18435d33}
+.admin-page .body-history{gap:0}
+.admin-page .body-history button{padding-inline:9px}
+.admin-page .rich-toolbar button{border:1px solid transparent;border-radius:4px;color:#244c65;background:transparent;min-height:38px}
+.admin-page .rich-toolbar button:hover{border-color:#93b5c9;background:linear-gradient(#fff,#d9edf9)}
+.admin-page .rich-toolbar button[aria-pressed=true]{border-color:#749eb9;color:#104767;background:linear-gradient(#c1e1f3,#e6f6ff);box-shadow:inset 0 1px 3px #27608824}
+.admin-page #editor .rich-toolbar select{min-height:38px;font:14px/1.5 var(--sans);padding:6px 28px 6px 9px;background-color:#fff}
+.admin-page .format-group{border-color:#bed5e2}
+.admin-page .editor-image-help{padding-bottom:6px;color:#527086}
+.admin-page .table-controls{background:#d9edf9;border:1px solid #a7cada;border-radius:5px}
+.admin-page .rich-body-editor,.admin-page #body-preview{background:#fff;border:1px solid #aac7d9;border-top:0;border-radius:0 0 7px 7px;box-shadow:0 2px 6px #234f690a}
+.admin-page .rich-document{padding:32px;min-height:480px;color:#1f3341}
+.admin-page .rich-document:focus{box-shadow:inset 0 0 0 2px #77bbe3}
+.admin-page .rich-document .ProseMirror-selectednode{outline-color:#258bc3}
+.admin-page .rich-document .selectedCell::after{background:#52b6ed3d}
+.admin-page .prose{color:#243a49}
+.admin-page .prose th{background:#eaf4fb}
+.admin-page .prose pre{background:#edf4f8;border-radius:5px}
+.admin-page .prose blockquote{border-color:#5cabc9;background:#f1f9fc}
+.admin-page .image-inspector{background:#edf7fc;border-color:#aac7d9}
+.admin-page .image-move button{border-color:#a1bdce;border-radius:4px;background:linear-gradient(white,#e5f1f8)}
+.admin-page .image-move button:hover{background:#d6edf9}
+.admin-page .references-editor{padding:22px;border:1px solid #bdd4e2;border-radius:7px;background:#f4f9fc}
+.admin-page .markdown-help{color:#527086}
+.admin-page .markdown-help summary{color:#245e7d}
+.admin-page .editor-actions{border-top-color:#c3d6e2;padding-top:23px;gap:12px}
+.admin-page .editor-actions .button{min-width:120px}
+.admin-page #form-error{border-color:#d7957c;border-radius:6px;background:#fff0e9;color:#8a3b21;font-family:var(--sans)}
+.admin-page dialog{border:1px solid #6d9fb9;border-radius:10px;background:linear-gradient(#effaff,#fff 110px);box-shadow:0 16px 60px #153e6766,inset 0 1px 0 white;color:#163b55}
+.admin-page dialog::backdrop{background:#153f5e66;backdrop-filter:blur(3px)}
+.admin-page dialog h2{font-family:var(--sans);font-size:28px}
+.admin-page .rich-dialog input:not([type=checkbox]){background:white;border-color:#9ebacc;border-radius:4px}
+.admin-page :is(button,a):focus-visible{outline-color:#1384c0}
+.admin-page .admin-header :is(button,a):focus-visible{outline-color:#fff}
+
+@media(max-width:1050px){
+  .admin-page .admin-shell{padding-inline:22px}
+  .admin-page .admin-grid{grid-template-columns:210px minmax(0,1fr);gap:18px}
+  .admin-page .admin-grid>main{padding-inline:22px}
+  .admin-page .editor-heading{margin-inline:-22px;padding-inline:22px}
+  .admin-page .body-mode{margin-left:0}
+}
+@media(max-width:800px){
+  .admin-page .admin-grid{grid-template-columns:minmax(0,1fr)}
+  .admin-page .entry-sidebar{position:static;padding:14px}
+  .admin-page #entry-list{display:flex;max-height:180px;gap:10px}
+  .admin-page .admin-entry{min-width:190px;border-color:#bdd3df}
+  .admin-page #new-entry{width:auto;min-width:150px}
+  .admin-page .form-row{grid-template-columns:minmax(0,1fr);gap:0}
+}
+@media(max-width:640px){
+  .admin-page .admin-shell{padding:12px 10px 36px}
+  .admin-page .admin-header{padding:10px 14px;gap:12px}
+  .admin-page .footer-wordmark{font-size:23px;gap:6px}
+  .admin-page .footer-wordmark img{width:35px;height:35px}
+  .admin-page .admin-header-actions{width:100%;justify-content:space-between}
+  .admin-page #admin-identity{padding:12px 14px;overflow-wrap:anywhere}
+  .admin-page .admin-grid{margin-top:16px;gap:16px}
+  .admin-page .admin-grid>main{padding:0 16px 22px}
+  .admin-page .editor-heading{margin:0 -16px 22px;padding:18px 16px}
+  .admin-page .editor-heading h1{margin-bottom:8px}
+  .admin-page #save-state{max-width:100%;text-align:left}
+  .admin-page #editor input[name=title]{font-size:24px}
+  .admin-page .editor-toolbar{position:static;padding:8px 9px 0}
+  .admin-page .body-toolbar-main{gap:8px}
+  .admin-page .body-mode{order:3}
+  .admin-page .body-history{margin-left:auto}
+  .admin-page .rich-document{padding:20px 15px}
+  .admin-page .references-editor{padding:16px}
+  .admin-page .editor-actions .button{flex:1;min-width:115px}
+  .admin-page .rich-toolbar button{min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){.admin-page *,.admin-page *::before,.admin-page *::after{transition:none!important;animation:none!important}}

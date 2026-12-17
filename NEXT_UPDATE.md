@@ -1,5 +1,12 @@
 # Update notes
 
+## Frutiger Aero desktop - 2026-12-17
+
+- Replace the paper theme with aqua glass windows, green highlights, a landscape wallpaper, and a Windows-inspired navigation taskbar. Writing and Projects remain the two sections.
+- Use an original generated glass-aquarium logo containing a blocky Janus silver coin, plus a glossy plastic version of the draggable rectangular face.
+- Give article pages and the rich editor calm white reading/writing surfaces. Preserve images, tables, references, drafts, language switching, and authentication.
+- Restyle project covers and game chrome while preserving the games' pixel playfields and controls. Decorative animation respects reduced motion.
+
 ## Included in the Candle Flight update — 2026-11-25
 
 - Janus silver coin: substantially coarser pixel blocks; a stern older bearded profile and a younger clean-shaven profile are visibly different. Header size stays modest.
