@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title><!--PAGE_TITLE--></title><meta name="description" content="<!--PAGE_DESCRIPTION-->">
-  <meta name="theme-color" content="#59b9e4">
-  <link rel="icon" href="/assets/aero/janus-aquarium.webp" type="image/webp">
+  <meta name="theme-color" content="#124fb9">
+  <link rel="icon" href="/assets/aero/janus-bowl.webp" type="image/webp">
   <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/game/game.css">
   <link rel="stylesheet" href="/flight/flight.css">
   <link rel="stylesheet" href="/aero.css">
@@ -12,13 +12,17 @@
   <script type="module" src="/app.js"></script>
 </head>
 <body>
-  <div class="desktop-atmosphere" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="site-shell">
+  <nav id="shortcuts"></nav>
+  <div class="site-shell" id="explorer">
     <header id="site-header" class="site-header"></header>
-    <main id="main" tabindex="-1"><p class="loading">Loading…</p></main>
-    <footer id="site-footer" class="site-footer"></footer>
+    <div class="explorer-body">
+      <aside id="places"></aside>
+      <main id="main" tabindex="-1"><p class="loading">Loading…</p></main>
+    </div>
+    <div id="status-bar" class="status-bar"></div>
   </div>
+  <footer id="site-footer" class="site-footer"></footer>
   <button id="floating-mascot" class="floating-mascot" type="button" aria-label="Move the character with your mouse or arrow keys"></button>
   <noscript><p class="access-page">Enable JavaScript to browse this site and play Strata. 请启用 JavaScript 浏览网站和游玩。</p></noscript>
 </body>

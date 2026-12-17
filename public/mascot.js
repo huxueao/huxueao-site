@@ -2,26 +2,21 @@ import { t } from './i18n.js';
 
 const plasticFace = () => `<svg class="mascot plastic-mascot" viewBox="0 0 140 80" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="janus-toy-edge" x1="0" y1="0" x2="0.25" y2="1">
-      <stop stop-color="#d4fff7"/><stop offset=".48" stop-color="#58cbb7"/><stop offset="1" stop-color="#259789"/>
+    <linearGradient id="janus-toy-edge" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".72" stop-color="#dedede"/><stop offset=".95" stop-color="#b6b6b6"/><stop offset="1" stop-color="#d2d2d2"/>
     </linearGradient>
-    <linearGradient id="janus-toy-front" x1="0" y1="0" x2="0.2" y2="1">
-      <stop stop-color="#f8ffed"/><stop offset=".44" stop-color="#dcf9d8"/><stop offset=".46" stop-color="#bfedc3"/><stop offset="1" stop-color="#96d7bb"/>
+    <linearGradient id="janus-toy-front" x1="0" y1="0" x2="0.1" y2="1">
+      <stop stop-color="#fff"/><stop offset=".4" stop-color="#fff"/><stop offset=".88" stop-color="#f4f4f4"/><stop offset="1" stop-color="#e8e8e8"/>
     </linearGradient>
     <linearGradient id="janus-toy-gloss" x1="0" y1="0" x2="0" y2="1">
-      <stop stop-color="#ffffff" stop-opacity=".93"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+      <stop stop-color="#fff" stop-opacity=".93"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="janus-toy-shine" x1="0" y1="0" x2="1" y2="0">
-      <stop stop-color="#ffffff" stop-opacity="0"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".45"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="janus-toy-clip"><rect x="7" y="7" width="125" height="61" rx="11"/></clipPath>
   </defs>
-  <rect class="toy-edge" x="8" y="11" width="126" height="61" rx="12"/>
-  <rect class="face-outline" x="6" y="6" width="126" height="62" rx="12"/>
-  <path class="toy-rim" d="M18 8 H119 Q130 8 130 20 V54 M8 52 V20 Q8 8 20 8"/>
-  <path class="toy-gloss" d="M18 9 H118 Q129 9 129 20 V30 Q76 39 10 29 V20 Q10 9 18 9 Z"/>
-  <path class="toy-bottom-light" d="M19 65 H116 Q127 65 129 56"/>
-  <g clip-path="url(#janus-toy-clip)"><path class="toy-shine" d="M-42 0 H-17 L17 80 H-8 Z"/></g>
+  <rect class="toy-edge" x="7" y="9" width="126" height="63" rx="6"/>
+  <rect class="face-outline" x="6" y="6" width="126" height="62" rx="6"/>
+  <path class="toy-rim" d="M8 58 V13 Q8 8 13 8 H125 Q130 8 130 13 V54"/>
+  <path class="toy-gloss" d="M12 8 H124 Q130 8 130 14 V24 Q89 38 8 29 V13 Q8 8 12 8Z"/>
+  <path class="toy-bottom-light" d="M11 65 H124 Q129 65 129 60"/>
   <g class="eyes-normal"><circle cx="48" cy="27" r="2.5"/><circle cx="99" cy="27" r="2.5"/></g>
   <g class="eyes-hover"><path d="M39 28 L57 25 M90 25 L108 28"/><path class="brows" d="M38 19 L57 16 M90 16 L109 19"/></g>
   <g class="eyes-drag"><path d="M39 24 L57 30 M39 30 L57 24 M90 24 L108 30 M90 30 L108 24"/><path class="brows" d="M38 17 L58 15 M90 15 L110 17"/></g>

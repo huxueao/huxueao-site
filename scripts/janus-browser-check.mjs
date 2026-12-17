@@ -12,6 +12,24 @@ try{
   await page.goto(base);await page.locator('.home-grid .section-title').getByRole('heading',{name:'Projects',exact:true}).waitFor();await page.locator('.brand-coin').evaluate(img=>img.decode());
   assert.equal(await page.locator('.site-nav a').count(),2);assert.equal(await page.locator('#guide-dialog').count(),0);assert.ok((await page.locator('.brand-coin').boundingBox()).width<=112);
   await page.screenshot({path:'.local/screenshots/janus-home-desktop.png',fullPage:true});
+  // These actions only change the desktop UI. Never navigate to owner routes from this menu.
+  await page.locator('#start').click();
+  assert.equal(await page.locator('#start-menu .admin-link').getAttribute('href'),'/admin');
+  await page.keyboard.press('Escape');
+  assert.ok(await page.locator('#start-menu').isHidden());
+  await page.locator('#filter').fill('candle flight');
+  assert.equal(await page.locator('.game-tile').count(),1);
+  await page.locator('#filter').clear();
+  await page.locator('.win-min').click();
+  assert.ok(await page.locator('#explorer').isHidden());
+  await page.locator('#task').click();
+  await page.locator('.win-max').click();
+  assert.equal((await page.locator('#explorer').boundingBox()).width,page.viewportSize().width);
+  await page.locator('.win-max').click();
+  await page.locator('.win-close').click();
+  assert.ok(await page.locator('#task').isHidden());
+  await page.locator('#shortcuts a[href="/"]').click();
+  assert.ok(await page.locator('#explorer').isVisible());
   await page.getByRole('button',{name:'Switch to Chinese'}).click();await page.locator('.home-grid .section-title').getByRole('heading',{name:'项目',exact:true}).waitFor();await page.reload();await page.locator('.home-grid .section-title').getByRole('heading',{name:'项目',exact:true}).waitFor();assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN');
   const face=page.locator('#floating-mascot');await face.hover();assert.equal(await face.locator('.eyes-hover').evaluate(el=>getComputedStyle(el).display),'block');const b=await face.boundingBox();await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();assert.ok(await face.evaluate(el=>el.classList.contains('is-dragging')));await page.mouse.move(180,240,{steps:8});await page.mouse.up();assert.ok(!(await face.evaluate(el=>el.classList.contains('is-dragging'))));assert.ok((await face.boundingBox()).x<240);await face.focus();await page.keyboard.press('ArrowRight');assert.ok(await page.evaluate(()=>!!localStorage.getItem('janus-mascot-position')));
   await page.getByRole('button',{name:'切换到英文'}).click();
