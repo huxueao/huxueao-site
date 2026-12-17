@@ -1,8 +1,10 @@
-import { escapeHTML as esc, markdown, date, safeLink } from './format.js';
+import { escapeHTML as esc, date, safeLink } from './format.js';
 import { t, getLanguage, languageButton, bindLanguageButton } from './i18n.js';
 import { renderBody } from './rich-text.js';
 import { renderReferences } from './references.js';
 import { mountMascot } from './mascot.js';
+import { aeroIcon } from './aero-icons.js';
+import { icon as pixelIcon } from './game/icons.js';
 
 const main = document.querySelector('#main');
 let entries = [], loadError = false, gameCleanup = null, renderId = 0;
@@ -10,13 +12,13 @@ const entryLink = entry => `/entry/${encodeURIComponent(entry.slug)}`;
 const writing = () => entries.filter(e => ['article', 'fragment'].includes(e.kind));
 function shell() {
   document.documentElement.lang = getLanguage() === 'zh' ? 'zh-CN' : 'en';
-  document.querySelector('.skip-link').textContent = t('Skip to content', '跳到正文');
-  document.querySelector('#site-header').innerHTML = `<a class="brand" href="/" data-nav aria-label="${t('Janus home', 'Janus 首页')}"><img class="brand-coin" src="/assets/janus-coin.png" alt="${t('Pixel silver coin showing the two faces of Janus', '像素风格的双面神 Janus 银币')}" width="112" height="112"><span>Janus</span></a><div class="header-right"><nav class="site-nav" aria-label="${t('Main navigation', '主导航')}"><a href="/writing" data-nav>${t('Writing', '文章')}</a><a href="/projects" data-nav>${t('Projects', '项目')}</a></nav>${languageButton()}</div>`;
-  document.querySelector('#site-footer').innerHTML = `<span>Janus <span class="footer-separator">/</span> Hu Xueao</span><a href="/admin">${t('Sign in', '登录后台')}</a>`;
+  document.querySelector('.skip-link').textContent = t('Skip to content', '跳至正文');
+  document.querySelector('#site-header').innerHTML = `<a class="brand" href="/" data-nav aria-label="${t('Janus home', 'Janus 首页')}"><span class="brand-aquarium"><img class="brand-coin" src="/assets/aero/janus-aquarium.webp" alt="${t('A silver Janus coin in a glass aquarium', '玻璃鱼缸中的 Janus 银币')}" width="112" height="112" fetchpriority="high"></span><span class="brand-name">Janus<span class="brand-address">huxueao.com</span></span></a><div class="header-right"><nav class="site-nav" aria-label="${t('Main navigation', '主导航')}"><a href="/writing" data-nav>${aeroIcon('writing')}<span>${t('Writing', '文章')}</span></a><a href="/projects" data-nav>${aeroIcon('projects')}<span>${t('Projects', '项目')}</span></a></nav>${languageButton()}</div>`;
+  document.querySelector('#site-footer').innerHTML = `<a class="start-button" href="/" data-nav>${aeroIcon('home')}<span>Janus</span></a><div class="taskbar-links"><a href="/writing" data-nav>${aeroIcon('writing')}<span>${t('Writing', '文章')}</span></a><a href="/projects" data-nav>${aeroIcon('projects')}<span>${t('Projects', '项目')}</span></a></div><span class="taskbar-owner">Hu Xueao</span><a class="taskbar-login" href="/admin">${t('Sign in', '后台登录')}</a>`;
   activeNav();
 }
 function activeNav() {
-  document.querySelectorAll('.site-nav a').forEach(a => {
+  document.querySelectorAll('.site-nav a, .taskbar-links a').forEach(a => {
     const active = a.pathname === location.pathname || (a.pathname === '/projects' && location.pathname.startsWith('/play/'));
     if (active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
@@ -25,16 +27,16 @@ const errorNote = () => loadError ? `<p class="notice" role="status">${t('Posts 
 const emptyWriting = () => `<div class="empty-state"><h3>${t('No posts yet.', '还没有文章。')}</h3><p>${t('New posts will appear here.', '发布后的文章会显示在这里。')}</p></div>`;
 const rows = list => list.map(e => `<a class="entry-row" href="${entryLink(e)}" data-nav><h3>${esc(e.title)}</h3>${e.excerpt ? `<p>${esc(e.excerpt)}</p>` : ''}<time datetime="${esc(e.published_at || '')}">${esc(date(e.published_at, getLanguage()))}</time></a>`).join('');
 function strataCard() {
-  return `<article class="project-feature"><a class="project-art" href="/play/strata" data-nav aria-label="${t('Play Strata', '游玩 Strata')}"><img src="/assets/doorway.png" alt="${t('Pixel landscape with a stone doorway', '像素风格的石门与山野')}" width="1200" height="800"></a><div class="project-copy"><span class="eyebrow">${t('Card game', '卡牌游戏')}</span><h2><a href="/play/strata" data-nav>Strata</a></h2><p>${t('Dig for treasure. Build your crew. Play against the AI.', '挖掘宝藏，组建队伍，与电脑对战。')}</p><a class="button primary" href="/play/strata" data-nav>${t('Play', '开始游戏')}</a></div></article>`;
+  return `<article class="project-feature strata-project"><a class="project-art strata-card-art" href="/play/strata" data-nav aria-label="${t('Play Strata', '开始 Strata')}"><span class="strata-deck" aria-hidden="true"><span class="mini-card gold">${pixelIcon('ore')}</span><span class="mini-card fossil">${pixelIcon('fossil')}</span><span class="mini-card gem">${pixelIcon('gem')}</span></span><span class="art-label">STRATA</span></a><div class="project-copy"><span class="eyebrow">${t('Card game', '卡牌游戏')}</span><h2><a href="/play/strata" data-nav>Strata</a></h2><p>${t('Dig for treasure. Build your crew. Play against the AI.', '挖掘宝藏，组建队伍，与 AI 对战。')}</p><a class="button primary" href="/play/strata" data-nav>${aeroIcon('play')}${t('Play', '开始游戏')}</a></div></article>`;
 }
 function flightCard() {
-  return `<article class="project-feature flight-project"><a class="project-art flight-card-art" href="/play/candle-flight" data-nav aria-label="${t('Play Candle Flight','玩 K 线飞行')}"><span class="pilot-window pilot-NVDA"><img src="/assets/flight-pilots.png" alt="" loading="lazy"></span><span class="flight-card-title">CANDLE<br>FLIGHT</span><span class="flight-card-bars" aria-hidden="true"><i></i><i></i><i></i></span></a><div class="project-copy"><span class="eyebrow">${t('Arcade game','街机小游戏')}</span><h2><a href="/play/candle-flight" data-nav>Candle Flight</a></h2><p>${t('Pick your pilot. Fly through real market candles.','选择角色，飞过真实行情中的 K 线。')}</p><a class="button primary" href="/play/candle-flight" data-nav>${t('Play','开始游戏')}</a></div></article>`;
+  return `<article class="project-feature flight-project"><a class="project-art flight-card-art" href="/play/candle-flight" data-nav aria-label="${t('Play Candle Flight','玩 K 线飞行')}"><span class="flight-card-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="pilot-window pilot-NVDA"><img src="/assets/aero/flight-pilots.webp" alt="" width="400" height="400"></span><span class="flight-card-title">CANDLE<br>FLIGHT</span></a><div class="project-copy"><span class="eyebrow">${t('Arcade game','街机游戏')}</span><h2><a href="/play/candle-flight" data-nav>Candle Flight</a></h2><p>${t('Pick your pilot. Fly through real market candles.','选择角色，飞过真实行情的 K 线。')}</p><a class="button primary" href="/play/candle-flight" data-nav>${aeroIcon('play')}${t('Play','开始游戏')}</a></div></article>`;
 }
 function home() {
-  return `${errorNote()}<div class="home-grid"><section><div class="section-title"><h2>${t('Projects', '项目')}</h2><a href="/projects" data-nav>${t('View all', '查看全部')}</a></div>${flightCard()}<div class="home-flight">${strataCard()}</div></section><section class="home-writing"><div class="section-title"><h2>${t('Writing', '文章')}</h2><a href="/writing" data-nav>${t('View all', '查看全部')}</a></div>${writing().length ? rows(writing().slice(0, 4)) : emptyWriting()}</section></div>`;
+  return `${errorNote()}<div class="home-grid"><section class="desktop-window projects-window"><div class="section-title window-title"><h2>${aeroIcon('projects')}${t('Projects', '项目')}</h2><a href="/projects" data-nav>${t('View all', '查看全部')}</a></div><div class="window-toolbar">${t('Games and things I build.', '我制作的游戏与小作品。')}</div><div class="window-content">${flightCard()}<div class="home-flight">${strataCard()}</div></div><div class="window-status">${t('2 games · Play in your browser', '2 款游戏 · 在浏览器中游玩')}</div></section><section class="desktop-window home-writing"><div class="section-title window-title"><h2>${aeroIcon('writing')}${t('Writing', '文章')}</h2><a href="/writing" data-nav>${t('View all', '查看全部')}</a></div><div class="window-toolbar">${t('Articles and notes.', '文章与笔记。')}</div><div class="writing-content">${writing().length ? rows(writing().slice(0, 4)) : `<div class="empty-state">${aeroIcon('writing')}<h3>${t('No posts yet.', '暂时还没有文章。')}</h3><p>${t('New posts will appear here.', '新文章会出现在这里。')}</p></div>`}</div><a class="window-status window-status-link" href="/writing" data-nav>${t('Open Writing', '打开文章列表')}</a></section></div>`;
 }
 function listing() {
-  return `<header class="page-heading"><h1>${t('Writing', '文章')}</h1><p>${t('Articles and notes.', '文章与随笔。')}</p></header>${errorNote()}<section class="listing">${writing().length ? rows(writing()) : emptyWriting()}</section>`;
+  return `<header class="page-heading"><h1>${t('Writing', '文章')}</h1><p>${t('Articles and notes.', '文章与随笔。')}</p></header>${errorNote()}<section class="listing desktop-window">${writing().length ? rows(writing()) : emptyWriting()}</section>`;
 }
 function projects() {
   return `<header class="page-heading"><h1>${t('Projects', '项目')}</h1><p>${t('Games and things I build.', '我做的游戏和小工具。')}</p></header>${errorNote()}<div class="project-grid">${flightCard()}${strataCard()}${entries.filter(e => e.kind === 'project').map(e => `<article class="project-feature">${e.cover_url ? `<a class="project-art" href="${entryLink(e)}" data-nav><img src="${esc(safeLink(e.cover_url))}" alt="${esc(e.title)}" loading="lazy"></a>` : ''}<div class="project-copy"><h2>${esc(e.title)}</h2><p>${esc(e.excerpt)}</p><a class="button" href="${entryLink(e)}" data-nav>${t('Open project', '打开项目')}</a></div></article>`).join('')}</div>`;
@@ -53,6 +55,8 @@ async function render({focus = false} = {}) {
   const oldRoutes = {'/experiments': '/projects', '/index': '/', '/about': '/'};
   if (oldRoutes[path]) { path = oldRoutes[path]; history.replaceState({}, '', path); }
   document.body.classList.toggle('game-page', path.startsWith('/play/'));
+  document.body.classList.toggle('home-page', path === '/');
+  document.body.classList.toggle('reading-page', path.startsWith('/entry/'));
   document.body.classList.toggle('flight-page', path === '/play/candle-flight');
   document.title = path === '/play/strata' ? 'Strata - Janus' : path === '/play/candle-flight' ? 'Candle Flight - Janus' : 'Janus - Hu Xueao';
   activeNav();

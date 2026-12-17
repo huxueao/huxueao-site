@@ -11,7 +11,7 @@ await mkdir('.local',{recursive:true});
 await buildEditor('.local/editor-toolkit.js');
 const DB=openDB(resolve('.local/oblique.sqlite'));
 const sessions=new Set(),loginNonce=randomBytes(24).toString('hex');
-const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.svg':'image/svg+xml','.ico':'image/x-icon','.woff2':'font/woff2','.json':'application/json'};
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon','.woff2':'font/woff2','.json':'application/json'};
 const assets={async fetch(request){
   let pathname=decodeURIComponent(new URL(request.url).pathname);
   if(pathname==='/editor-toolkit.js')return new Response(await readFile('.local/editor-toolkit.js'),{headers:{'Content-Type':'text/javascript; charset=utf-8'}});

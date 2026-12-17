@@ -1,0 +1,67 @@
+/* A small plastic desktop toy. Expressions and dragging remain functional. */
+.floating-mascot {
+  --mascot-bottom-inset: 70;
+  width: 112px;
+  height: 68px;
+  right: 26px;
+  bottom: 76px;
+  color: #204e4d;
+  border: 0;
+  border-radius: 15px;
+  background: transparent;
+  filter: drop-shadow(0 9px 6px #073e5b30) drop-shadow(0 2px 1px #ffffff6b);
+  transition: filter .22s ease;
+  -webkit-user-select: none;
+}
+.floating-mascot .plastic-mascot {
+  overflow: visible;
+  stroke: #285652;
+  stroke-width: 1.8;
+  transition: transform .24s cubic-bezier(.2,.8,.2,1);
+  transform-origin: 50% 75%;
+}
+.floating-mascot .toy-edge {
+  fill: url(#janus-toy-edge);
+  stroke: #4d9f96;
+  stroke-width: 1;
+}
+.floating-mascot .mascot .face-outline {
+  fill: url(#janus-toy-front);
+  stroke: #6daf9d;
+  stroke-width: 1;
+}
+.floating-mascot .toy-rim { fill: none; stroke: #ffffffbd; stroke-width: 1.2; }
+.floating-mascot .toy-gloss { fill: url(#janus-toy-gloss); stroke: none; }
+.floating-mascot .toy-bottom-light { stroke: #e6fff2a8; stroke-width: 1.3; }
+.floating-mascot .toy-shine {
+  fill: url(#janus-toy-shine);
+  stroke: none;
+  animation: plastic-glint 12s ease-in-out infinite;
+  pointer-events: none;
+}
+.floating-mascot .eyes-normal circle { fill: #204e4d; }
+.floating-mascot .eyes-hover,
+.floating-mascot .eyes-drag { stroke-width: 2.1; }
+.floating-mascot .brows { stroke-width: 1.55; }
+.floating-mascot .toy-nose { fill: none; stroke-width: 2.15; }
+.floating-mascot:hover,
+.floating-mascot:focus-visible {
+  background: transparent;
+  filter: drop-shadow(0 12px 8px #073e5b38) drop-shadow(0 2px 1px #ffffff7a);
+}
+.floating-mascot:hover .plastic-mascot,
+.floating-mascot:focus-visible .plastic-mascot { transform: translateY(-3px) rotate(-3deg); }
+.floating-mascot.is-dragging { transform: none; filter: drop-shadow(0 15px 9px #073e5b40); }
+.floating-mascot.is-dragging .plastic-mascot { transform: translateY(-4px) rotate(6deg) scale(1.03); }
+.floating-mascot:focus-visible { outline: 3px solid #0966a2; outline-offset: 5px; }
+@keyframes plastic-glint {
+  0%, 81% { transform: translateX(0); }
+  94%, 100% { transform: translateX(190px); }
+}
+@media (max-width: 640px) {
+  .floating-mascot { --mascot-bottom-inset: 68; width: 86px; height: 54px; right: 14px; bottom: 72px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating-mascot, .floating-mascot .plastic-mascot { transition: none; }
+  .floating-mascot .toy-shine { animation: none; }
+}
