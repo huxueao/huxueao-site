@@ -15,16 +15,16 @@ This is Hu Xueao's existing, deployed personal website. Continue this project; d
 
 - Respond in Chinese unless asked otherwise. Use simple, precise English in the website UI, with the existing English/Chinese toggle.
 - The site is named **Janus**, not Oblique. Some database names and legacy storage keys retain `oblique` for compatibility; do not rename them merely to match the brand.
-- The current design request (2026-12-17) supersedes the paper/manuscript style: use Frutiger Aero / Y2K, aqua glass, fresh green accents, retro Windows UI, a blocky silver Janus coin in a glass aquarium, and a glossy plastic floating mascot. Keep readable typography, clear hierarchy, simple words, and orderly layouts. Article text belongs on a quiet white reading surface.
-- Navigation has Writing and Projects. Do not restore an Index section.
+- Follow the Windows XP Luna design chosen on 2026-12-17. Use an Explorer-style window with subdued blue title bars, warm gray toolbars and a vivid meadow wallpaper. Keep the layout orderly, the labels simple and articles easy to read on white.
+- Keep Writing and Projects as the two main sections. Leave Index out and keep owner sign-in inside the taskbar menu under **Start → Sign in** (**开始 → 后台登录**).
 - The homepage introduction was deliberately removed: do not restore “Writing and small projects.” / “文章与小作品。” or “By Hu Xueao.” / “Hu Xueao 的个人网站。”.
-- The header image is a glass aquarium containing a blocky Janus silver coin with two opposed profiles. Aquarium and wallpaper assets are in `public/assets/aero/`.
-- The rectangular face is a glossy plastic floating assistant with hover/drag expressions. It has no mouth and currently no chat or other functionality. It is not the user's persona; do not invent a backstory linking Janus to the user.
+- Use the spherical fishbowl logo in `public/assets/aero/janus-bowl.webp`. The blocky silver Janus coin has two opposing profiles, sits at an angle and spans about half the bowl's width. The wallpaper is `public/assets/aero/meadow.webp`. Use the custom SVG icons in `public/xp-icons.js`.
+- Keep the floating rectangular assistant glossy white, including on hover and drag. Its expression changes, and it has no mouth or chat function. Keep its identity separate from the owner's.
 - Desktop readability and game playability come first; games require landscape on touch devices.
 
 ## Implemented features
 
-- Public writing, projects, individual articles, bilingual interface, floating mascot.
+- Visitors can drag, maximize and minimize the Explorer window, filter posts or games, read individual articles, switch languages and move the floating assistant.
 - `/admin`: Cloudflare Access owner login, drafts/publishing, tags, preview, recovery, and conflicting-edit protection.
 - Tiptap/ProseMirror visual editor: bold/italic/underline, headings, font sizes, alignment, lists, tables, links, undo/redo, formatted paste, and inline images.
 - Images can be pasted, dropped, or inserted at the cursor, with size, alignment, captions, and alt text. Larger still images are compressed in the browser.

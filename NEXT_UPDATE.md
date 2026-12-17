@@ -1,9 +1,11 @@
 # Update notes
 
-## Frutiger Aero desktop - 2026-12-17
+## Windows XP Luna desktop — 2026-12-17
 
-- Replace the paper theme with aqua glass windows, green highlights, a landscape wallpaper, and a Windows-inspired navigation taskbar. Writing and Projects remain the two sections.
-- Use an original generated glass-aquarium logo containing a blocky Janus silver coin, plus a glossy plastic version of the draggable rectangular face.
+- Use an Explorer-style window with muted blue title bars and warm gray toolbars over the vivid `public/assets/aero/meadow.webp` wallpaper. Use the custom SVG icons in `public/xp-icons.js`.
+- Let visitors drag, maximize and minimize the window and filter posts or games. Keep Writing and Projects as the two sections.
+- Move owner login into the taskbar menu under **Start → Sign in** (**开始 → 后台登录**).
+- Use `public/assets/aero/janus-bowl.webp` for the logo. The tilted, blocky silver Janus coin takes up about half the width of the spherical fishbowl. Keep the rectangular assistant glossy white as its expression changes on hover and drag.
 - Give article pages and the rich editor calm white reading/writing surfaces. Preserve images, tables, references, drafts, language switching, and authentication.
 - Restyle project covers and game chrome while preserving the games' pixel playfields and controls. Decorative animation respects reduced motion.
 

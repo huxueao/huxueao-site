@@ -1,15 +1,15 @@
 # Janus — huxueao.com
 
-Hu Xueao's personal website: writing, projects, and playable browser games. A Frutiger Aero desktop with aqua glass windows, a Windows-inspired taskbar, an aquarium containing a blocky Janus silver coin, and a floating plastic face. Articles keep a quiet white canvas and readable serif body text. Built for the existing Cloudflare Pages project **`huxueao-site`**.
+Janus is Hu Xueao's personal website for writing, projects and playable browser games. Its desktop takes inspiration from Windows XP Luna, with an Explorer-style window, muted blue title bars and warm gray toolbars against a vivid meadow. Articles use serif text on a white page. The site runs on the existing Cloudflare Pages project **`huxueao-site`**.
 
-The shared visual theme is in `public/aero.css`; `aero-admin.css` styles the owner editor and `aero-mascot.css` styles the draggable assistant. The aquarium and landscape in `public/assets/aero/` are original AI-generated assets, optimized for web delivery. Decorative bubbles and hover effects respect reduced-motion preferences. The taskbar links navigate to real pages; it does not emulate window management.
+`public/aero.css` styles the desktop, `public/aero-admin.css` the owner editor and `public/aero-mascot.css` the floating assistant. The custom SVG icons live in `public/xp-icons.js`. The original AI-generated artwork in `public/assets/aero/` includes the `meadow.webp` wallpaper and the `janus-bowl.webp` logo. The tilted silver Janus coin spans about half the width of the spherical fishbowl.
 
 ## Features
 
-- Home, Writing, Projects, and individual posts. Old `/experiments`, `/index`, and `/about` links redirect to their replacements.
+- Drag the Explorer window by its title bar, maximize it or minimize it to the taskbar. Filter posts or games, browse Writing and Projects, or open individual posts. Old `/experiments`, `/index` and `/about` links redirect to their replacements.
 - English/Chinese interface toggle, remembered in this browser. Article text stays in the language its author wrote it.
-- A draggable floating face, with hover and drag expressions. Arrow keys also move it. It has no chat or search function.
-- Owner editor at `/admin`: visual rich text, tables, images, references, preview, drafts, publishing, tags, local recovery, and conflict detection. Switching interface language preserves unsaved edits.
+- The floating assistant is glossy white. It changes expression on hover and drag, and you can also move it with the arrow keys.
+- Open **Start → Sign in** (**开始 → 后台登录**) on the taskbar to reach the owner editor at `/admin`. It supports visual rich text, tables, images, references, preview, drafts, publishing, tags, local recovery and conflict detection. Switching interface language preserves unsaved edits.
 - **Strata** at `/play/strata`: three preset decks, private hands and decks, a shared 30-card mine, digging, crew combat, scoring, mulligan, and local saves.
 - An interactive practice match teaches digging, playing crew, turn order, and combat without replacing a saved match. Card categories have names and colors; original pixel sprites and short particles accompany actions. Reduced-motion preferences are respected.
 - Cloudflare D1 stores publication content. Signed Cloudflare Access JWTs protect the editor and its API. Production has no development login bypass.
