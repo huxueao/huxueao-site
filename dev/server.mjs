@@ -15,6 +15,14 @@ const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8',
 const assets={async fetch(request){
   let pathname=decodeURIComponent(new URL(request.url).pathname);
   if(pathname==='/editor-toolkit.js')return new Response(await readFile('.local/editor-toolkit.js'),{headers:{'Content-Type':'text/javascript; charset=utf-8'}});
+  // Match Pages directory indexes and clean links for the standalone report.
+  if (pathname === '/football-transfers') {
+    const url = new URL(request.url);
+    url.pathname += '/';
+    return Response.redirect(url, 308);
+  }
+  if (pathname === '/football-transfers/' || pathname === '/football-transfers/index') pathname = '/football-transfers/index.html';
+  if (pathname === '/football-transfers/players') pathname += '.html';
   if(pathname==='/')pathname='/index.html';
   if(pathname==='/admin')pathname='/admin.html';
   const path=resolve(root,'.'+pathname);

@@ -9,7 +9,10 @@ await buildEditor('dist/editor-toolkit.js');
 
 // Keep relative module imports together so a cached dependency cannot mix two UI releases.
 // Only static JS and CSS go here. HTML and authenticated routes still go through the Worker.
-const files = (await readdir('public',{recursive:true})).filter(name => /\.(js|css)$/.test(name));
+// The football report is self-contained. Its data must not be duplicated inside the Janus UI bundle.
+const files = (await readdir('public',{recursive:true})).filter(name =>
+  /\.(js|css)$/.test(name) && !name.startsWith(join('football-transfers','/'))
+);
 files.push('editor-toolkit.js');
 const digest = createHash('sha256');
 for (const file of files.sort()) {

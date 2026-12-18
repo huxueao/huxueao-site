@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="按五大联赛俱乐部比较 2022 至 2026 年留队引援的德转身价、基本年薪与转会费摊销。"><title>五大联赛转会观察 – Janus</title>
+<link rel="stylesheet" href="./index.css"><link rel="stylesheet" href="./janus.css"><link rel="icon" href="/assets/aero/janus-bowl.webp" type="image/webp"></head>
+<body class="club-view"><main><div class="report-frame">
+  <div class="report-title"><a href="/" aria-label="Janus 首页"><img width="24" height="24" src="/assets/aero/janus-bowl.webp" alt="">Janus</a><span>五大联赛转会观察</span><a class="exit" href="/projects" aria-label="返回项目" title="返回项目">×</a></div>
+  <nav aria-label="转会观察">
+    <a class="return" href="/projects"><span aria-hidden="true">←</span> 项目</a>
+    <div class="nav">
+      <a id="home" href="#clubs">俱乐部榜</a><a href="./players.html">球员图</a><a id="arch" href="#history">五年转入</a>
+    </div>
+  </nav>
+</div>
+<div id="dashboard">
+<section class="box" id="cover"><header><div><div class="eyebrow">2022 – 2026 年转入　/　留队球员</div><h1>谁的引援最划算？</h1><p>同样的年成本，图上位置越高，留队引援的总身价越高。</p></div><div class="metrics" id="metrics"></div></header>
+<div class="row bar"><div class="op" id="league"></div><div class="opts"><select aria-label="样本口径" id="scope"><option value="all">全部留队引援</option><option value="one">每队去掉拉动最大的一人</option><option value="two">每队去掉拉动最大的两人</option><option value="public">排除模型估薪或估费</option><option value="clear">排除工资来源分歧</option><option value="paid">只看付费引援</option></select><select id="floor" aria-label="最低人数"><option value="1">不限人数</option><option value="10">至少 10 人</option><option value="15">至少 15 人</option></select><button id="reset">重置</button></div></div>
+<div class="grid"><div class="plot"><div class="meta"><strong>留队引援总身价</strong><span>金额单位为百万欧元　·　双轴平方根刻度</span></div><svg id="scatter" role="group" aria-label="俱乐部年成本对总身价散点图"></svg><div class="caption">每个点代表一家俱乐部。虚线表示相同的身价与年成本之比。点击球队查看明细。</div></div>
+<div class="aside"><div class="ranks" id="ranks"></div><div class="detail" id="focus"></div></div></div>
+<div class="expl"><b>引援效率</b>　留队引援总身价 ÷（税前年薪合计 ＋ 转会费年摊销合计）。免签计工资。<b>†</b> 表示样本少于 10 人。<br><b>范围</b>　德转 2026-11-27 在册快照。工资与费用含估计。排名不含转出收益、已离队引援和租入球员，不能据此衡量完整交易盈亏。</div></section>
+<section class="box" id="panel"><div id="intro" class="section"></div><div id="players" class="scroll"></div></section>
+<section class="box"><div class="row section"><div><h2>俱乐部排名</h2><div class="small">点击表头排序。选择任一球队查看入榜球员。金额单位为百万欧元。</div></div><input id="query" type="search" placeholder="搜索球队，如科莫或 Como" aria-label="搜索球队"></div><div class="scroll" id="full"></div></section></div>
+<section class="box" id="history" hidden><header><div><div class="eyebrow">五大联赛　/　2022 – 2026 年冬夏窗</div><h1>五年引援记录</h1><p>包括已离队球员，按接收俱乐部和转入年份汇总。每年金额单位为百万欧元。</p></div><div id="histmetrics" class="metrics"></div></header><div class="row section"><div class="op" id="histleague"></div><input type="search" id="q2" placeholder="搜索中英文队名" aria-label="搜索历年俱乐部"></div><div class="expl">转入笔数含租入和买断，费用只计永久转入，未扣除卖出收入。只统计俱乐部当时在五大联赛的窗口，升降级球队可比窗口较少。年份列显示转入笔数及当年永久转入费。</div><div id="ht" class="scroll"></div></section>
+<p class="rights-note">本页部分数据引自第三方，如有侵权，请通过 <a href="https://github.com/huxueao/huxueao-site/issues/new" rel="noopener noreferrer" target="_blank" title="在 GitHub 公开留言，请勿提交私人信息">GitHub Issues</a> 联系站主删除（转侵删）。</p>
+<details class="box read"><summary>如何读榜与核查数据</summary>
+<p><strong>比较范围。</strong> 96 家在册俱乐部共 2,623 人。筛出 2022 至 2026 年永久转入、仍留在接收队且有正德转身价的 1,565 人。青训提拔、租借回归、早年加盟及未匹配到永久转入者不进榜。售出后获利的球员会离开样本，留下的高薪长约会继续计入，尤其要留意以卖人为主的球队。</p>
+<p><strong>身价与年成本。</strong> 使用同一批人的身价总和与成本总和，等于按年成本加权的个人倍数。身价取德转 2026 年 11 月 27 日快照，单人估值日期见球员图。摊销按 2026 年 12 月适用费率年化，通常以五年为上限，确认续约时按余额重摊。工资不含未披露奖金、签字费和经纪费。倍数不是投资回报率。</p>
+<p><strong>比例的含义。</strong> 同组基准为全样本同一联赛、同一位置的个人倍数中位数，筛选时固定。高于同组的人数占比帮助判断一支球队的引援表现是否均衡。身价覆盖率为选中引援身价占球队在册已报价总身价的比例。人数少、覆盖率低时，结果更容易受个别球员影响。</p>
+<p><strong>单人影响。</strong> 依次去掉每名球员的身价和成本，表内显示球队倍数最低时的结果。双人测试遍历全部两人组合。两项测试都从全样本出发，代表去除最有利交易后的情景。筛选人数下限按去除后的人数计算。切换口径后，图、排名和球队明细一起重算。</p>
+<p><strong>来源及不确定性。</strong> 5,332 笔转入以《卫报》转会追踪为底表，补充德转及 AiScore，按俱乐部、球员身份和转会窗匹配。3,775 笔为永久转入。70 名入榜球员的年薪或转会费由模型补足。481 人的 AiScore 与 SalaryLeaks 年薪相差超过 AiScore 数值的 20% 且超过 5 万欧元。公开报价未获逐人官方确认。点击球员姓名查看来源和估值日期。</p>
+<p><a href="https://www.kaggle.com/datasets/kenmutisya/transfermarkt-player-values-sample">德转身价快照</a>　<a href="https://github.com/eordo/transfermarkt-data">分季转会记录</a>　<a href="https://www.aiscore.com/">AiScore</a>　<a href="https://www.salaryleaks.com/">SalaryLeaks</a>　<a href="https://bean-counter.co.uk/">The Bean Counter</a></p></details>
+<div id="tooltip" hidden></div></main>
+<script src="./index.js"></script></body></html>

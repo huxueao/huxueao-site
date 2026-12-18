@@ -310,3 +310,11 @@ body:not(.game-page) #main {flex:1;min-width:0;min-height:0;padding:26px clamp(2
   #places .brand-coin {transition:none}
   #places .brand:hover .brand-coin {transform:none}
 }
+
+@media(min-width:576px) {
+  .home-grid .report-tile {grid-column:1/-1;align-items:center;border-bottom:1px solid #dce4ef;padding-bottom:16px}
+  .home-grid .report-tile .project-copy {display:grid;flex:1;grid-template-columns:1fr auto;align-items:center;gap:3px 16px;height:auto}
+  .home-grid .report-tile .project-copy p {max-width:none;margin:0}
+  .home-grid .report-tile .button {grid-area:1/2/3/3;margin:0}
+  .home-grid .game-tiles {row-gap:17px}
+}

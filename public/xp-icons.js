@@ -145,7 +145,17 @@ const speaker = `
   <path d="M16 17 25 9v3l-9 8Z" fill="white" opacity=".8"/>
   <path d="M31 16q7 8 0 16m5-21q12 13 0 26m4-31q15 18 0 36" fill="none" stroke="#14416f" stroke-width="2.4" stroke-linecap="round"/> `;
 
+const football = `
+  ${shadow}
+  ${gradient('leather','ffffff f2f7fe b4c9e0 718ca6',round)}
+  ${gradient('pentagon','425777 162337 081124',diagonal)}
+  <circle cx="24" cy="23" r="20" fill="url(#@leather)" stroke="#273f60" stroke-width="1.6"/>
+  <path d="m22 22 2-13m-1 12L9 16m14 7L12 34m12-12 10 12M24 22l14-6M9 16l-3 9m6 9 12 5 10-5m4-18 4 9" stroke="#60748e" stroke-width="1.2"/>
+  <path fill="url(#@pentagon)" d="m24 13 9 6-4 10H19l-4-10Zm-7-8q7-3 14 0l-7 5Zm-9 7-3 9 5 1 4-8Zm32 0 3 9-5 1-4-8ZM8 33l6-3 4 7-2 4q-5-3-8-8Zm32 0-6-3-4 7 2 4q5-3 8-8Zm-21 9 5-4 5 4Z"/>
+  <ellipse cx="17" cy="12" rx="10" ry="5" fill="white" opacity=".33" transform="rotate(-34 17 12)"/>`;
+
 const glyphs = {
+  football,
   projects, writing: sheet(true), document: sheet(false), home: monitor(false),
   flight: monitor(true), strata, back: direction(true), play: direction(false), globe, speaker,
 };

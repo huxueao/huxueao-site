@@ -17,17 +17,26 @@ const games = () => [
   {glyph:'flight', title:'Candle Flight', url:'/play/candle-flight', excerpt:t('Fly through a year of real market prices.', '飞过一整年的真实行情 K 线。')},
   {glyph:'strata', title:'Strata', url:'/play/strata', excerpt:t('Dig for treasure in a card game against the AI.', '和 AI 对战，出牌挖宝。')},
 ];
-const projects = () => [...games(), ...entries.filter(e => e.kind === 'project')];
+const projects = () => [
+  {
+    title:'五大联赛转会观察', url:'/football-transfers/', standalone:true, glyph:'football',
+    keywords:'football transfers football soccer 球员 引援 身价 工资 球队',
+    excerpt:t("Compare player values and annual costs across Europe's top five leagues. In Chinese.",
+      '比较五大联赛俱乐部的引援成本与球员身价，查看关键球员对排名的影响。')
+  },
+  ...games(), ...entries.filter(e => e.kind === 'project')
+];
 const rows = list => list.map(e => `<a class="file-row" href="${entryLink(e)}" data-nav>
   ${xpIcon('document')}<div><h3>${esc(e.title)}</h3>${e.excerpt && e.excerpt !== e.title ? `<p>${esc(e.excerpt)}</p>` : ''}</div>
   <time datetime="${esc(e.published_at || '')}">${esc(date(e.published_at,getLanguage()))}</time></a>`).join('');
 function projectTile(e) {
   const link = e.url || entryLink(e);
-  return `<article class="game-tile">
-    <a data-nav href="${link}" tabindex="-1" aria-hidden="true">${e.cover_url ? `<img alt="" src="${esc(safeLink(e.cover_url))}" loading="lazy">` : xpIcon(e.glyph || 'projects')}</a>
-    <div class="project-copy"><h2><a data-nav href="${link}">${esc(e.title)}</a></h2>
+  const nav = e.standalone ? '' : 'data-nav';
+  return `<article class="game-tile${e.standalone ? ' report-tile' : ''}">
+    <a ${nav} href="${link}" tabindex="-1" aria-hidden="true">${e.cover_url ? `<img alt="" src="${esc(safeLink(e.cover_url))}" loading="lazy">` : xpIcon(e.glyph || 'projects')}</a>
+    <div class="project-copy"><h2><a ${nav} href="${link}">${esc(e.title)}</a></h2>
       <p>${esc(e.excerpt || '')}</p>
-      <a class="button" data-nav href="${link}">${e.glyph ? t('Play','开始游戏') : t('Open','打开')}</a>
+      <a class="button" ${nav} href="${link}">${e.url && !e.standalone ? t('Play','开始游戏') : t('Open','打开')}</a>
     </div></article>`;
 }
 function section(kind, content) {
@@ -42,12 +51,12 @@ function section(kind, content) {
 function directory(query = '') {
   const path = location.pathname;
   const filter = query.trim().toLowerCase();
-  const match = e => !filter || [e.title,e.excerpt].some(s => s?.toLowerCase().includes(filter));
+  const match = e => !filter || [e.title,e.excerpt,e.keywords].some(s => s?.toLowerCase().includes(filter));
   let posts = path === '/projects' ? [] : writing().filter(match);
   let work = path === '/writing' ? [] : projects().filter(match);
   if (path === '/' && !filter) {
     posts = posts.slice(0, 4);
-    work = work.slice(0, 2);
+    work = work.slice(0, 3);
   }
   const count = posts.length + work.length;
   updateCount(count);
