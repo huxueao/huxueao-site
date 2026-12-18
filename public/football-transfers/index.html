@@ -1,30 +1,120 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="按五大联赛俱乐部比较 2022 至 2026 年留队引援的德转身价、基本年薪与转会费摊销。"><title>五大联赛转会观察 – Janus</title>
-<link rel="stylesheet" href="./index.css"><link rel="stylesheet" href="./janus.css"><link rel="icon" href="/assets/aero/janus-bowl.webp" type="image/webp"></head>
-<body class="club-view"><main><div class="report-frame">
-  <div class="report-title"><a href="/" aria-label="Janus 首页"><img width="24" height="24" src="/assets/aero/janus-bowl.webp" alt="">Janus</a><span>五大联赛转会观察</span><a class="exit" href="/projects" aria-label="返回项目" title="返回项目">×</a></div>
-  <nav aria-label="转会观察">
-    <a class="return" href="/projects"><span aria-hidden="true">←</span> 项目</a>
-    <div class="nav">
-      <a id="home" href="#clubs">俱乐部榜</a><a href="./players.html">球员图</a><a id="arch" href="#history">五年转入</a>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-zh="五大联赛转会观察 – Janus">Big Five Transfers – Janus</title>
+  <meta name="description" content="Transfer fees, annual wages and market values in Europe’s top five leagues from 2022 to 2026." data-zh-content="欧洲五大联赛 2022 至 2026 年的转会费、年薪与球员身价。">
+  <link rel="icon" href="/assets/aero/janus-bowl.webp" type="image/webp">
+  <link rel="stylesheet" href="./index.css">
+  <link rel="stylesheet" href="./janus.css">
+  <script type="module" src="./index.js"></script>
+</head>
+<body class="club-view">
+<main>
+  <div class="report-frame">
+    <div class="report-title">
+      <a href="/" aria-label="Janus home" data-zh-aria-label="Janus 首页"><img width="24" height="24" src="/assets/aero/janus-bowl.webp" alt="">Janus</a>
+      <span data-zh="五大联赛转会观察">Big Five Transfers</span>
+      <a class="exit" href="/projects" aria-label="Back to projects" data-zh-aria-label="返回项目" title="Back to projects" data-zh-title="返回项目">×</a>
     </div>
-  </nav>
-</div>
-<div id="dashboard">
-<section class="box" id="cover"><header><div><div class="eyebrow">2022 – 2026 年转入　/　留队球员</div><h1>谁的引援最划算？</h1><p>同样的年成本，图上位置越高，留队引援的总身价越高。</p></div><div class="metrics" id="metrics"></div></header>
-<div class="row bar"><div class="op" id="league"></div><div class="opts"><select aria-label="样本口径" id="scope"><option value="all">全部留队引援</option><option value="one">每队去掉拉动最大的一人</option><option value="two">每队去掉拉动最大的两人</option><option value="public">排除模型估薪或估费</option><option value="clear">排除工资来源分歧</option><option value="paid">只看付费引援</option></select><select id="floor" aria-label="最低人数"><option value="1">不限人数</option><option value="10">至少 10 人</option><option value="15">至少 15 人</option></select><button id="reset">重置</button></div></div>
-<div class="grid"><div class="plot"><div class="meta"><strong>留队引援总身价</strong><span>金额单位为百万欧元　·　双轴平方根刻度</span></div><svg id="scatter" role="group" aria-label="俱乐部年成本对总身价散点图"></svg><div class="caption">每个点代表一家俱乐部。虚线表示相同的身价与年成本之比。点击球队查看明细。</div></div>
-<div class="aside"><div class="ranks" id="ranks"></div><div class="detail" id="focus"></div></div></div>
-<div class="expl"><b>引援效率</b>　留队引援总身价 ÷（税前年薪合计 ＋ 转会费年摊销合计）。免签计工资。<b>†</b> 表示样本少于 10 人。<br><b>范围</b>　德转 2026-11-27 在册快照。工资与费用含估计。排名不含转出收益、已离队引援和租入球员，不能据此衡量完整交易盈亏。</div></section>
-<section class="box" id="panel"><div id="intro" class="section"></div><div id="players" class="scroll"></div></section>
-<section class="box"><div class="row section"><div><h2>俱乐部排名</h2><div class="small">点击表头排序。选择任一球队查看入榜球员。金额单位为百万欧元。</div></div><input id="query" type="search" placeholder="搜索球队，如科莫或 Como" aria-label="搜索球队"></div><div class="scroll" id="full"></div></section></div>
-<section class="box" id="history" hidden><header><div><div class="eyebrow">五大联赛　/　2022 – 2026 年冬夏窗</div><h1>五年引援记录</h1><p>包括已离队球员，按接收俱乐部和转入年份汇总。每年金额单位为百万欧元。</p></div><div id="histmetrics" class="metrics"></div></header><div class="row section"><div class="op" id="histleague"></div><input type="search" id="q2" placeholder="搜索中英文队名" aria-label="搜索历年俱乐部"></div><div class="expl">转入笔数含租入和买断，费用只计永久转入，未扣除卖出收入。只统计俱乐部当时在五大联赛的窗口，升降级球队可比窗口较少。年份列显示转入笔数及当年永久转入费。</div><div id="ht" class="scroll"></div></section>
-<p class="rights-note">本页部分数据引自第三方，如有侵权，请通过 <a href="https://github.com/huxueao/huxueao-site/issues/new" rel="noopener noreferrer" target="_blank" title="在 GitHub 公开留言，请勿提交私人信息">GitHub Issues</a> 联系站主删除（转侵删）。</p>
-<details class="box read"><summary>如何读榜与核查数据</summary>
-<p><strong>比较范围。</strong> 96 家在册俱乐部共 2,623 人。筛出 2022 至 2026 年永久转入、仍留在接收队且有正德转身价的 1,565 人。青训提拔、租借回归、早年加盟及未匹配到永久转入者不进榜。售出后获利的球员会离开样本，留下的高薪长约会继续计入，尤其要留意以卖人为主的球队。</p>
-<p><strong>身价与年成本。</strong> 使用同一批人的身价总和与成本总和，等于按年成本加权的个人倍数。身价取德转 2026 年 11 月 27 日快照，单人估值日期见球员图。摊销按 2026 年 12 月适用费率年化，通常以五年为上限，确认续约时按余额重摊。工资不含未披露奖金、签字费和经纪费。倍数不是投资回报率。</p>
-<p><strong>比例的含义。</strong> 同组基准为全样本同一联赛、同一位置的个人倍数中位数，筛选时固定。高于同组的人数占比帮助判断一支球队的引援表现是否均衡。身价覆盖率为选中引援身价占球队在册已报价总身价的比例。人数少、覆盖率低时，结果更容易受个别球员影响。</p>
-<p><strong>单人影响。</strong> 依次去掉每名球员的身价和成本，表内显示球队倍数最低时的结果。双人测试遍历全部两人组合。两项测试都从全样本出发，代表去除最有利交易后的情景。筛选人数下限按去除后的人数计算。切换口径后，图、排名和球队明细一起重算。</p>
-<p><strong>来源及不确定性。</strong> 5,332 笔转入以《卫报》转会追踪为底表，补充德转及 AiScore，按俱乐部、球员身份和转会窗匹配。3,775 笔为永久转入。70 名入榜球员的年薪或转会费由模型补足。481 人的 AiScore 与 SalaryLeaks 年薪相差超过 AiScore 数值的 20% 且超过 5 万欧元。公开报价未获逐人官方确认。点击球员姓名查看来源和估值日期。</p>
-<p><a href="https://www.kaggle.com/datasets/kenmutisya/transfermarkt-player-values-sample">德转身价快照</a>　<a href="https://github.com/eordo/transfermarkt-data">分季转会记录</a>　<a href="https://www.aiscore.com/">AiScore</a>　<a href="https://www.salaryleaks.com/">SalaryLeaks</a>　<a href="https://bean-counter.co.uk/">The Bean Counter</a></p></details>
-<div id="tooltip" hidden></div></main>
-<script src="./index.js"></script></body></html>
+    <nav aria-label="Transfers" data-zh-aria-label="转会观察">
+      <a class="return" href="/projects" aria-label="Projects" data-zh-aria-label="项目"><span aria-hidden="true">←</span><b data-zh="项目">Projects</b></a>
+      <div class="nav">
+        <a id="home" href="#clubs" data-zh="俱乐部榜">Clubs</a>
+        <a href="./players.html" data-zh="球员图">Players</a>
+        <a id="arch" href="#history" data-zh="五年转入">History</a>
+      </div>
+      <div id="language"></div>
+    </nav>
+  </div>
+  <div id="dashboard">
+    <section class="box" id="cover">
+      <header>
+        <h1><span data-zh="引援效率">Transfer efficiency</span> <span class="years">2022–2026</span></h1>
+        <div class="metrics" id="metrics"></div>
+      </header>
+      <div class="row bar">
+        <div class="op" id="league"></div>
+        <div class="opts">
+          <select id="scope" aria-label="Signings" data-zh-aria-label="引援范围">
+            <option value="all" data-zh="全部留队引援">All retained signings</option>
+            <option value="one" data-zh="每队去掉影响最大的一人">Exclude top contributor</option>
+            <option value="two" data-zh="每队去掉影响最大的两人">Exclude top pair</option>
+            <option value="public" data-zh="排除模型估薪或估费">Exclude model estimates</option>
+            <option value="clear" data-zh="排除年薪有分歧的球员">Exclude disputed wages</option>
+            <option value="paid" data-zh="仅付费引援">Paid transfers only</option>
+          </select>
+          <select id="floor" aria-label="Minimum players" data-zh-aria-label="最低人数">
+            <option value="1" data-zh="不限人数">Any squad size</option>
+            <option value="10" data-zh="至少 10 人">10+ players</option>
+            <option value="15" data-zh="至少 15 人">15+ players</option>
+          </select>
+          <button id="reset" data-zh="重置">Reset</button>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="plot">
+          <div class="meta"><strong data-zh="留队引援总身价（百万欧元）">Market value of retained signings (€m)</strong></div>
+          <svg id="scatter" role="group" aria-label="Annual cost and market value by club" data-zh-aria-label="俱乐部年成本与总身价散点图"></svg>
+        </div>
+        <div class="aside">
+          <div class="ranks" id="ranks"></div>
+          <div class="detail" id="focus"></div>
+        </div>
+      </div>
+    </section>
+    <section class="box" id="panel">
+      <div id="intro" class="section"></div>
+      <div id="players" class="scroll"></div>
+    </section>
+    <section class="box">
+      <div class="row section">
+        <h2 data-zh="俱乐部排名">Club rankings</h2>
+        <input id="query" type="search" placeholder="Search clubs" data-zh-placeholder="搜索球队" aria-label="Search clubs" data-zh-aria-label="搜索球队">
+      </div>
+      <div class="scroll" id="full"></div>
+    </section>
+  </div>
+
+  <section class="box" id="history" hidden>
+    <header>
+      <h1><span data-zh="转入记录">Transfers in</span> <span class="years">2022–2026</span></h1>
+      <div id="histmetrics" class="metrics"></div>
+    </header>
+    <div class="row section">
+      <div class="op" id="histleague"></div>
+      <input type="search" id="q2" placeholder="Search clubs" data-zh-placeholder="搜索球队" aria-label="Search clubs" data-zh-aria-label="搜索球队">
+    </div>
+    <div class="units" data-zh="笔数含租借，费用仅计永久转入（百万欧元）。">Counts include loans. Fees cover permanent signings only (€m).</div>
+    <div id="ht" class="scroll"></div>
+  </section>
+
+  <footer class="report-notes">
+    <p class="rights-note">
+      <a href="https://github.com/huxueao/huxueao-site/issues/new" rel="noopener noreferrer" target="_blank" title="Public GitHub issue. Do not include private information." data-zh-title="GitHub 公开留言，请勿提交私人信息" data-zh="转侵删 · 联系站主 ↗">Request removal on GitHub ↗</a>
+    </p>
+    <details>
+      <summary data-zh="统计口径与来源">Method and sources</summary>
+      <p data-zh="引援效率 = 留队引援总身价 ÷（税前年薪合计 + 转会费年摊销合计）。免签计工资。虚线表示相同倍数，两轴均为平方根刻度。">The ratio divides total market value by annual wages plus annual transfer fee amortisation. Free transfers still count towards wages. Dashed lines mark equal ratios. Both axes use a square root scale.</p>
+      <p data-zh="俱乐部榜取德转 2026 年 11 月 27 日在册的 2,623 人，保留 2022–2026 年永久转入、仍留队且有正估值的 1,565 人。年成本按 2026 年 12 月的费率计算，不含奖金、签字费、经纪费或转出收益。">The rankings cover 1,565 of the 2,623 players on Transfermarkt’s 27 November 2026 rosters. They joined permanently in 2022–2026, stayed at the club and had a positive valuation. Annual costs use December 2026 rates and exclude bonuses, signing fees, agent fees and sales.</p>
+      <p data-zh="同组中位数按联赛和位置计算，不随筛选改变。覆盖率为入榜球员占全队身价的比例。剔除测试移走使球队倍数降至最低的一人或两人，再按剩余人数筛选。">Peer medians use the full sample for each league and position. Coverage is the share of squad value in the selected group. The exclusion filters remove the player or pair whose absence produces the lowest ratio, then apply the minimum headcount.</p>
+      <p data-zh="五年转入统计俱乐部参加五大联赛期间的转会窗，含已离队球员。5,332 笔转入中有 3,775 笔永久转入。70 名入榜球员的工资或转会费由模型估计。">History includes signings who have since left, but only covers windows when the club played in a top-five league. Of 5,332 arrivals, 3,775 were permanent. The model supplies wages or fees for 70 players in the rankings.</p>
+      <p data-zh="年薪分歧指 AiScore 与 SalaryLeaks 的差额同时超过 5 万欧元和 AiScore 估值的 20%，共 481 人。">For 481 players, the gap between AiScore and SalaryLeaks exceeds both €50,000 and 20% of the AiScore estimate.</p>
+      <p data-zh="转会年龄按表内加盟参考日计算，当前年龄按访问当天计算，均为周岁。">Ages are in completed years on the listed arrival date and on the day you view the report.</p>
+      <div class="sources">
+        <a href="https://www.wikidata.org/wiki/Property:P569" data-zh="Wikidata 出生日期">Wikidata birthdays</a>
+        <a href="https://www.kaggle.com/datasets/kenmutisya/transfermarkt-player-values-sample" data-zh="德转身价">Transfermarkt values</a>
+        <a href="https://github.com/eordo/transfermarkt-data" data-zh="分季转会">Transfers by season</a>
+        <a href="https://www.kaggle.com/datasets/davidcariboo/player-scores" data-zh="历史交易">Transfer history</a>
+        <a href="https://www.theguardian.com/football/transfer-window+content/interactive">The Guardian</a>
+        <a href="https://www.aiscore.com/">AiScore</a>
+        <a href="https://www.salaryleaks.com/football">SalaryLeaks</a>
+        <a href="https://bean-counter.co.uk/">The Bean Counter</a>
+      </div>
+    </details>
+  </footer>
+  <div id="tooltip" hidden></div>
+</main>
+</body>
+</html>

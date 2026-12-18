@@ -19,10 +19,10 @@ const games = () => [
 ];
 const projects = () => [
   {
-    title:'五大联赛转会观察', url:'/football-transfers/', standalone:true, glyph:'football',
-    keywords:'football transfers football soccer 球员 引援 身价 工资 球队',
-    excerpt:t("Compare player values and annual costs across Europe's top five leagues. In Chinese.",
-      '比较五大联赛俱乐部的引援成本与球员身价，查看关键球员对排名的影响。')
+    title:t('Big Five Transfers','五大联赛转会观察'), url:'/football-transfers/', standalone:true, glyph:'football',
+    keywords:'big five football transfers soccer 五大联赛转会观察 球员 引援 身价 工资 球队',
+    excerpt:t("Transfer fees, wages and market values across Europe’s top five leagues.",
+      '五大联赛的转会费、年薪和球员身价。')
   },
   ...games(), ...entries.filter(e => e.kind === 'project')
 ];

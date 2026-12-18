@@ -1,41 +1,133 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>球员图 · 五大联赛转会观察 – Janus</title>
-<link rel="stylesheet" href="./players.css"><link rel="stylesheet" href="./janus.css"><link rel="icon" href="/assets/aero/janus-bowl.webp" type="image/webp"></head>
-<body class="player-view"><main><div class="report-frame">
-  <div class="report-title"><a href="/" aria-label="Janus 首页"><img width="24" height="24" src="/assets/aero/janus-bowl.webp" alt="">Janus</a><span>五大联赛转会观察</span><a class="exit" href="/projects" aria-label="返回项目" title="返回项目">×</a></div>
-  <nav aria-label="转会观察">
-    <a class="return" href="/projects"><span aria-hidden="true">←</span> 项目</a>
-    <div class="nav">
-      <a id="clubback" href="./index.html">俱乐部榜</a><a class="on" aria-current="page" href="./players.html">球员图</a><a href="./index.html#history">五年转入</a>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-zh="球员图 · 五大联赛转会观察 – Janus">Players · Big Five Transfers – Janus</title>
+  <meta name="description" content="Transfer fees, annual wages and market values in Europe’s top five leagues from 2022 to 2026." data-zh-content="欧洲五大联赛 2022 至 2026 年的转会费、年薪与球员身价。">
+  <link rel="icon" href="/assets/aero/janus-bowl.webp" type="image/webp">
+  <link rel="stylesheet" href="./players.css">
+  <link rel="stylesheet" href="./janus.css">
+  <script type="module" src="./players.js"></script>
+</head>
+<body class="player-view">
+<main>
+  <div class="report-frame">
+    <div class="report-title">
+      <a href="/" aria-label="Janus home" data-zh-aria-label="Janus 首页"><img width="24" height="24" src="/assets/aero/janus-bowl.webp" alt="">Janus</a>
+      <span data-zh="五大联赛转会观察">Big Five Transfers</span>
+      <a class="exit" href="/projects" aria-label="Back to projects" data-zh-aria-label="返回项目" title="Back to projects" data-zh-title="返回项目">×</a>
     </div>
-  </nav>
-</div><div id="tools">
-<input id="q" type="search" placeholder="搜索球员或球队，如哈兰德、Como" aria-label="球员或球队">
-<select id="mode" aria-label="横轴"><option value="cost">年成本（含工资）</option><option value="annual">仅转会费年摊销</option><option value="wage">仅税前年薪</option></select>
-<select id="club" aria-label="球队"><option value="">全部球队</option></select>
-<select id="pos" aria-label="位置"><option value="">全部位置</option><option value="field">非门将</option><option>门将</option><option>后卫</option><option>中场</option><option>前锋</option></select>
-<select id="year" aria-label="转入年份"><option value="">转入年份</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option></select>
-<select id="floor" aria-label="最低身价"><option value="0">全部身价</option><option value="5">身价 ≥ 500 万欧</option><option value="10">身价 ≥ 1,000 万欧</option><option value="25">身价 ≥ 2,500 万欧</option><option value="50">身价 ≥ 5,000 万欧</option></select>
-<select id="quality" aria-label="样本"><option value="">全部来源</option><option value="public">排除模型估薪或估费</option><option value="cleared">无复核提示</option><option value="conflict">工资来源分歧</option><option value="zero">零转会费</option><option value="paid">付费转入</option><option value="g">仅卫报样本</option></select>
-<select id="scale" aria-label="坐标刻度"><option value="sqrt">平方根刻度</option><option value="lin">线性刻度</option></select>
-<button id="reset">重置</button></div>
-<section id="cover">
-<header><div><b>欧洲五大联赛　/　2022 – 2026 年转入</b><h1 id="title">球员年成本与德转身价</h1><p id="sub"></p></div><div class="total" id="tot"></div></header>
-<div class="legend"><div id="leg"></div><div id="meta"></div></div>
-<div class="content"><div class="plot"><svg xmlns="http://www.w3.org/2000/svg" id="svg" role="img" aria-label="每个点代表一位球员。横轴年成本，纵轴德转身价。"></svg></div>
-<aside class="sidebar"><div id="ranks"></div><div id="focus"></div></aside></div>
-<footer class="foot"><b>读图</b>　每个点代表一名球员。虚线表示相同的身价／年成本倍数。越靠左上，单位年成本对应的身价越高。星号表示模型估薪或估费。<span id="legendnote"></span><br>
-<b>口径</b>　德转 2026-11-27 在册快照，估值日期因人而异。工资和转会费含估计，不计签字费、奖金、经纪费或回购分成。倍数不衡量场上表现或出售收益。</footer>
-</section><div id="tip" hidden></div>
-<section class="panel"><div class="bar"><h2>球员明细　<span id="cnt" class="mini"></span></h2><div><button id="prev">上一页</button>　<span id="pg"></span>　<button id="next">下一页</button></div></div>
-<div class="hint">悬停看数据，点选锁定球员。点击列名排序，金额单位为百万欧元。星号标记模型估薪或估费。</div>
-<div class="scroll"><table><thead id="head"></thead><tbody id="tbl"></tbody></table></div></section>
-<p class="rights-note">本页部分数据引自第三方，如有侵权，请通过 <a href="https://github.com/huxueao/huxueao-site/issues/new" rel="noopener noreferrer" target="_blank" title="在 GitHub 公开留言，请勿提交私人信息">GitHub Issues</a> 联系站主删除（转侵删）。</p>
-<details class="panel"><summary>数据范围、估算与来源</summary>
-<p><b>1,565 人入图</b>　2026 年 11 月 27 日的德转名单含 96 家俱乐部、2,623 人。244 人在 2022 年之前加盟，222 人为租入，589 人未匹配到范围内的永久转入（含青训等）。其余 1,568 人中，Ilan Jourdren 无报价，Facundo Garcés 和 Romain Cagnon 的快照记为零。三人仍列入工作簿，不计倍数。</p>
-<p><b>交易与数据来源</b>　2022 至 2026 年的 5,332 笔转入包含《卫报》5,187 笔和补录 145 笔。按同队、同窗和身份与<a href="https://github.com/eordo/transfermarkt-data">分季德转</a>或 AiScore 对照。4,989 笔找到对应交易。部分库共享上游来源，匹配不等于金额一致。身价均取<a href="https://www.kaggle.com/datasets/kenmutisya/transfermarkt-player-values-sample">德转名单快照</a>，单人估值日见表格。工资优先取 AiScore 当季公开估计，其次为 SalaryLeaks、The Bean Counter 或模型。</p>
-<p><b>复核提示</b>　“工资分歧”表示 AiScore 和 SalaryLeaks 相差超过 AiScore 估值的 20% 且超过 5 万欧元。“含模型估计”也包括估计初约。无提示表示未触发复核条件，不能视作官方确认。解读排名时，请留意替补门将与低薪年轻球员对极值的影响。</p>
-<p><b>时间。</b> 以 2026 年 12 月仍适用的全年费率作比较。冬窗按 1 月、夏窗按 7 月计，工作簿另列 2026 自然年按期间分摊的费用。税前年薪为基本工资，不随当年加盟月份折减。</p>
-<p><b>转会费。</b> 按合同年限直线摊销，通常上限五年。2023 年 7 月前有报道支持的长合同保留原期限。匹配到续约时用估计未摊余额除以剩余合同期，最长五年。部分合同仅有最新到期日，无法完全还原每次续约。免签仍计工资，零转会费不会导致无限倍数。纯摊销视图的零点不计算纯摊销倍数。</p>
-<p><b>埃德转会复核。</b> <a href="https://www.rcdeportivo.es/es/noticias/bright-ede-central-zurdo-de-futuro-para-el-depor-2">拉科鲁尼亚</a>确认合同至 2031 年 6 月。按德转交易记录及<a href="https://www.eldesmarque.com/futbol/mercado-de-fichajes/20260709/agente-bright-ede-precio-fichaje-depor_18_019675743.html">经纪人回应</a>取 600 万欧元，不计附加费。<a href="https://www.capology.com/club/deportivo/salaries/">Capology</a> 的基本年薪估计为 73 万欧元，尚无官方确认。</p><p><b>拉蒙薪资复核。</b> 拉蒙 2026/27 赛季的税前基本年薪按 <a href="https://www.capology.com/club/como/salaries/">Capology</a> 当季公开摘要和 <a href="https://vnm.aiscore.com/salary/player-jacobo-ramon-ndkz6io0nn9iwq3">AiScore 分季数据</a> 估为 41 万欧元，不含 10 万欧元潜在奖金。无官方确认。</p><p><b>估计。</b> 1,565 人中，52 人使用工资模型，21 人使用转会费模型，合计 70 人至少使用一项模型。其余薪资同样为公开估计。模型采用联赛、俱乐部工资水平、年龄、位置及可得身价等特征，可能使身价与成本相关。建议切换到“排除模型估薪或估费”复核。球员身份、会计期限和交易类型仍可能有误。</p>
-<p><a href="https://www.kaggle.com/datasets/kenmutisya/transfermarkt-player-values-sample">德转名单与估值</a>　<a href="https://www.theguardian.com/football/transfer-window+content/interactive">卫报转会窗</a>　<a href="https://www.kaggle.com/datasets/davidcariboo/player-scores">德转历史交易</a>　<a href="https://www.salaryleaks.com/football">SalaryLeaks</a>　<a href="https://bean-counter.co.uk/">The Bean Counter</a>　详细出处及分项估计见工作簿。</p></details>
-</main><script src="./players.js"></script></body></html>
+    <nav aria-label="Transfers" data-zh-aria-label="转会观察">
+      <a class="return" href="/projects" aria-label="Projects" data-zh-aria-label="项目"><span aria-hidden="true">←</span><b data-zh="项目">Projects</b></a>
+      <div class="nav">
+        <a id="clubback" href="./index.html" data-zh="俱乐部榜">Clubs</a>
+        <a class="on" aria-current="page" href="./players.html" data-zh="球员图">Players</a>
+        <a id="arch" href="./index.html#history" data-zh="五年转入">History</a>
+      </div>
+      <div id="language"></div>
+    </nav>
+  </div>
+  <section id="cover">
+    <header>
+      <h1><span id="title" data-zh="年成本与身价">Market value vs annual cost</span> <span class="years">2022–2026</span></h1>
+      <div class="total" id="tot"></div>
+    </header>
+    <div id="tools">
+      <input id="q" type="search" placeholder="Player or club" data-zh-placeholder="搜索球员或球队" aria-label="Player or club" data-zh-aria-label="球员或球队">
+      <select id="mode" aria-label="Horizontal axis" data-zh-aria-label="横轴">
+        <option value="cost" data-zh="年成本">Annual cost</option>
+        <option value="annual" data-zh="转会费年摊销">Amortisation</option>
+        <option value="wage" data-zh="税前年薪">Gross wages</option>
+      </select>
+      <select id="club" aria-label="Club" data-zh-aria-label="球队"></select>
+      <select id="pos" aria-label="Position" data-zh-aria-label="位置">
+        <option value="" data-zh="全部位置">All positions</option>
+        <option value="field" data-zh="非门将">Outfield players</option>
+        <option value="门将" data-zh="门将">Goalkeepers</option>
+        <option value="后卫" data-zh="后卫">Defenders</option>
+        <option value="中场" data-zh="中场">Midfielders</option>
+        <option value="前锋" data-zh="前锋">Forwards</option>
+      </select>
+      <select id="year" aria-label="Arrival year" data-zh-aria-label="转入年份">
+        <option value="" data-zh="转入年份">Arrival year</option>
+        <option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option>
+      </select>
+      <select id="floor" aria-label="Minimum market value" data-zh-aria-label="最低身价">
+        <option value="0" data-zh="全部身价">Any value</option>
+        <option value="5" data-zh="≥ 500 万欧">≥ €5m</option>
+        <option value="10" data-zh="≥ 1,000 万欧">≥ €10m</option>
+        <option value="25" data-zh="≥ 2,500 万欧">≥ €25m</option>
+        <option value="50" data-zh="≥ 5,000 万欧">≥ €50m</option>
+      </select>
+      <select id="quality" aria-label="Sample" data-zh-aria-label="样本">
+        <option value="" data-zh="全部来源">All sources</option>
+        <option value="public" data-zh="排除模型估薪或估费">No modelled fees or wages</option>
+        <option value="cleared" data-zh="无复核提示">No flags</option>
+        <option value="conflict" data-zh="年薪有分歧">Wage discrepancies</option>
+        <option value="zero" data-zh="零转会费">Free transfers</option>
+        <option value="paid" data-zh="付费转入">Paid transfers</option>
+        <option value="g" data-zh="仅《卫报》">The Guardian only</option>
+      </select>
+      <select id="scale" aria-label="Axis scale" data-zh-aria-label="坐标刻度">
+        <option value="sqrt" data-zh="平方根刻度">Square root</option>
+        <option value="lin" data-zh="线性刻度">Linear</option>
+      </select>
+      <button id="reset" data-zh="重置">Reset</button>
+    </div>
+    <div class="legend"><div id="leg"></div></div>
+    <div class="content">
+      <div class="plot"><svg xmlns="http://www.w3.org/2000/svg" id="svg" role="img"></svg></div>
+      <aside class="sidebar"><div id="focus"></div><div id="ranks"></div></aside>
+    </div>
+  </section>
+  <div id="tip" hidden></div>
+
+  <section class="panel">
+    <div class="bar">
+      <h2 data-zh="球员明细">Player details</h2>
+      <div class="pagination">
+        <button id="prev" data-zh="上一页">Previous</button>
+        <span id="pg" aria-live="polite"></span>
+        <button id="next" data-zh="下一页">Next</button>
+      </div>
+    </div>
+    <div class="scroll"><table><thead id="head"></thead><tbody id="tbl"></tbody></table></div>
+  </section>
+
+  <footer class="report-notes">
+    <p class="rights-note">
+      <a href="https://github.com/huxueao/huxueao-site/issues/new" rel="noopener noreferrer" target="_blank" title="Public GitHub issue. Do not include private information." data-zh-title="GitHub 公开留言，请勿提交私人信息" data-zh="转侵删 · 联系站主 ↗">Request removal on GitHub ↗</a>
+    </p>
+    <details>
+      <summary data-zh="统计口径与来源">Method and sources</summary>
+      <p data-zh="2026 年 11 月 27 日，德转在册 2,623 人。其中 1,565 人在 2022–2026 年永久转入、仍留队且身价大于零。">Of 2,623 players listed on 27 November 2026, 1,565 joined permanently in 2022–2026, remained at the club and had a positive market value.</p>
+      <p data-zh="转会年龄按表内加盟参考日计算，当前年龄按访问当天计算，均为周岁。">Ages are in completed years on the listed arrival date and on the day you view the report.</p>
+      <p data-zh="年成本 = 税前基本年薪 + 转会费年摊销。按 2026 年 12 月费率计算，不含奖金、签字费或经纪费。虚线表示相同的身价与年成本之比。切换横轴不影响排名。">Annual cost is gross base pay plus annual fee amortisation at December 2026 rates. Bonuses, signing fees and agent fees are excluded. Dashed lines show equal value-to-cost ratios. Changing the horizontal axis keeps the same ranking.</p>
+      <p data-zh="转会费按合同期平均分摊，通常不超过五年。2023 年 7 月前有报道的长约保留原期限。续约后按剩余合同期重新分摊余额，最多五年。2026 年摊销按自然年折算。">Fees are spread over the contract, normally up to five years. Documented longer contracts from before July 2023 keep their original term. Renewals spread the balance over the remaining term, capped at five years. The 2026 column covers the calendar year.</p>
+      <p data-zh="5,332 笔转入中，5,187 笔来自《卫报》，另补录 145 笔。4,989 笔与德转或 AiScore 的球员、球队和转会窗相符。年薪优先取 AiScore，其次为 SalaryLeaks、The Bean Counter 或模型。">The Guardian lists 5,187 of the 5,332 arrivals. Of the combined records, 4,989 match Transfermarkt or AiScore by player, club and window. Wage estimates use AiScore first, then SalaryLeaks, The Bean Counter or a model.</p>
+      <p data-zh="* 表示模型补值，涉及 70 人，其中 52 人估薪、21 人估费。年薪分歧指两家来源相差超过 5 万欧元，且超过 AiScore 估值的 20%。">An asterisk marks a model estimate. Of 70 affected players, 52 have estimated wages and 21 have estimated fees. Wage discrepancies exceed both €50,000 and 20% of the AiScore estimate.</p>
+      <p><b>Bright Ede</b> · <span data-zh="合同至 2031 年 6 月，转会费 600 万欧元，不含附加费。基本年薪估计为 73 万欧元。">Contract to June 2031. Fee of €6m before add-ons. Estimated base pay of €730,000.</span>
+        <a href="https://www.rcdeportivo.es/es/noticias/bright-ede-central-zurdo-de-futuro-para-el-depor-2">Deportivo</a> ·
+        <a href="https://www.eldesmarque.com/futbol/mercado-de-fichajes/20260709/agente-bright-ede-precio-fichaje-depor_18_019675743.html">ElDesmarque</a> ·
+        <a href="https://www.capology.com/club/deportivo/salaries/">Capology</a>
+      </p>
+      <p><b>Jacobo Ramón</b> · <span data-zh="2026/27 赛季基本年薪估计为 41 万欧元，不含 10 万欧元潜在奖金。">Estimated base pay of €410,000 for 2026/27, excluding a possible €100,000 bonus.</span>
+        <a href="https://www.capology.com/club/como/salaries/">Capology</a> ·
+        <a href="https://vnm.aiscore.com/salary/player-jacobo-ramon-ndkz6io0nn9iwq3">AiScore</a>
+      </p>
+      <div class="sources">
+        <a href="https://www.wikidata.org/wiki/Property:P569" data-zh="Wikidata 出生日期">Wikidata birthdays</a>
+        <a href="https://www.kaggle.com/datasets/kenmutisya/transfermarkt-player-values-sample" data-zh="德转身价">Transfermarkt values</a>
+        <a href="https://github.com/eordo/transfermarkt-data" data-zh="分季转会">Transfers by season</a>
+        <a href="https://www.kaggle.com/datasets/davidcariboo/player-scores" data-zh="历史交易">Transfer history</a>
+        <a href="https://www.theguardian.com/football/transfer-window+content/interactive">The Guardian</a>
+        <a href="https://www.aiscore.com/">AiScore</a>
+        <a href="https://www.salaryleaks.com/football">SalaryLeaks</a>
+        <a href="https://bean-counter.co.uk/">The Bean Counter</a>
+      </div>
+    </details>
+  </footer>
+</main>
+</body>
+</html>

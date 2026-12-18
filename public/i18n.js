@@ -3,6 +3,13 @@ let language = 'en';
 try { language = localStorage.getItem(KEY) === 'zh' ? 'zh' : 'en'; } catch {}
 export const getLanguage = () => language;
 export const t = (en, zh) => language === 'zh' ? zh : en;
+// A page restored with Back can predate a language change in another view.
+globalThis.addEventListener?.('pageshow', event => {
+  if (!event.persisted) return;
+  let saved;
+  try { saved = localStorage.getItem(KEY); } catch { return; }
+  if ((saved === 'en' || saved === 'zh') && saved !== language) setLanguage(saved);
+});
 export function setLanguage(value) {
   language = value === 'zh' ? 'zh' : 'en';
   try { localStorage.setItem(KEY, language); } catch {}
